@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8">
+<title>Painonpudotus askel kerrallaan</title>
+<meta name="claude:search" content="Suomenkielinen painonpudotussovellus: ruokavalion ja liikunnan viikkosuunnitelma, päivän kirjaukset, painokäyrä, viikkokatsaus sekä välitavoitteet palkintoineen. Käyttäjä asettaa tavoitteen, kirjaa painon, ateriat ja liikunnan ja lunastaa palkintoja. Kuvana portaat, jotka laskeutuvat iltaruskossa järven rantasaunalle. Weight loss tracker, calorie and workout planner, habit tracker with milestones and rewards.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1c4e80"><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Askel">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0d1528);--ink:light-dark(#14213a,#eef2fb);--mut:light-dark(#566079,#aab5cd);--line:light-dark(#e7dcd6,#2c3857);
+--tint:light-dark(#fdeee7,#18223e);--lake:light-dark(#1c4e80,#12294a);--blue:light-dark(#1f66ad,#5b9fe0);--soft:light-dark(#d5e4f4,#23395c);
+--berry:light-dark(#c2164a,#ff7d9b);--onb:light-dark(#fff,#33061a);
+--sky1:light-dark(#ffc98f,#2a1f55);--sky2:light-dark(#ff9d85,#8a4266);--sun:light-dark(#fff1c9,#ffd9a0);--far:light-dark(#b0647a,#35234f);
+--water:light-dark(#2f6ea8,#1a3560);--hill:light-dark(#17325c,#070d1c);--hill2:light-dark(#0f2547,#040812);--wood:light-dark(#f3d3a4,#c79f73);--wood2:light-dark(#b9824c,#7a5236)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,.big{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.1;margin:0}
+h2{font-size:26px}h3{font-size:19px}
+p{margin:0;max-width:68ch}
+.wrap{max-width:1160px;margin:auto;padding-inline:max(16px,3vw)}
+nav{background:var(--lake);position:fixed;inset:auto 0 0;z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav .wrap{display:flex;padding-inline:4px}
+nav b{display:none}
+nav a{flex:1;display:grid;justify-items:center;gap:2px;padding:9px 0 10px;color:#d6e3f2;text-decoration:none;font-size:13px;font-weight:500;border-top:3px solid transparent}
+nav a[aria-current]{color:#fff;border-color:#ffc98f}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero{position:relative;height:395px;background:linear-gradient(var(--sky1),var(--sky2));overflow:hidden}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-top:max(22px,calc(env(safe-area-inset-top,0px) + 8px))}
+.say{max-width:430px;color:light-dark(#14213a,#fff)}
+.say h1{font-size:clamp(34px,6vw,50px)}
+.say .big{font-size:clamp(50px,9vw,76px);font-weight:700}
+.say p{font-weight:500}
+main{padding-block:26px 40px}
+section{display:grid;gap:26px}
+.cols{display:grid;gap:30px}
+.stackg{display:grid;gap:14px;align-content:start}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.panel{background:var(--tint);border-radius:14px;padding:18px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+button,.btn{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--blue)}
+.pri{background:var(--berry);border-color:var(--berry);color:var(--onb)}
+.ghost{border-color:transparent;background:none;color:var(--mut);padding-inline:10px}
+.sq{width:44px;padding:0;font-size:20px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+label{display:grid;gap:5px;font-weight:500;font-size:15px;align-content:start}
+input,select{font:400 16px/1.3 Figtree,system-ui,sans-serif;min-height:46px;width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid light-dark(#cdbfb8,#445275);background:var(--bg);color:var(--ink)}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--berry);flex:none;margin:0}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:11px;overflow:hidden;background:var(--bg)}
+.seg button{flex:1;border:0;border-radius:0;background:none}.seg [aria-pressed=true]{background:var(--lake);color:#fff}
+ul{list-style:none;margin:0;padding:0}
+.items li{display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line);min-height:56px}
+.items .t{flex:1;display:flex;gap:12px;align-items:center;border:0;background:none;text-align:start;padding:8px 0;font-weight:500}
+.items small{display:block;color:var(--mut);font-weight:400;font-size:14px}
+.box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid light-dark(#a8988f,#6b7aa0);display:grid;place-items:center}
+.box.on{background:var(--berry);border-color:var(--berry)}.box svg{width:16px;stroke:var(--onb);stroke-width:3;fill:none}
+.meter{height:14px;border-radius:7px;background:var(--soft);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--blue);border-radius:7px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.nums .big{font-size:32px;font-weight:700}
+.day{display:grid;gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.day.now h3{color:var(--berry)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-weight:500;font-size:15px;text-align:start;padding:8px 12px}
+.chips .mv{background:var(--soft);border-color:var(--soft)}
+.chips .ok::before{content:"✓ ";color:var(--berry);font-weight:700}
+.drg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px 18px}
+.goal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding:18px 0;border-top:1px solid var(--line);align-items:center}
+.goal .meter{grid-column:1/-1}
+.goal .big{font-size:24px;font-weight:700}
+.tag{font-size:14px;font-weight:600;color:var(--berry)}
+.win{background:var(--berry);color:var(--onb);border-radius:14px;padding:18px;display:grid;gap:16px;margin-bottom:18px}
+.wr{display:flex;gap:14px;justify-content:space-between;align-items:center}
+.win h3{font-size:22px}
+.win button{flex:none;background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.chart{position:relative}.chart svg{display:block;width:100%;height:290px;touch-action:pan-y}
+.chart text,.cap{font-size:13px;fill:var(--mut);color:var(--mut)}
+.hb{display:grid;grid-template-columns:5.6em minmax(0,1fr) 6em;gap:10px;align-items:center;font-size:15px;min-height:30px}
+.hb span:last-child{text-align:end;font-variant-numeric:tabular-nums}
+.track{position:relative;height:14px}.track i{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:0 4px 4px 0}.track u{position:absolute;inset:-5px auto;width:2px;background:var(--ink)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--blue)}
+.err{color:var(--berry);font-weight:600}
+dialog{border:0;border-radius:16px;padding:22px;background:var(--bg);color:var(--ink);width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:#07102399}
+dialog form{display:grid;gap:14px}
+textarea{font:400 16px/1.3 Figtree,system-ui,sans-serif;width:100%;min-height:92px;padding:9px 12px;border-radius:10px;border:1.5px solid light-dark(#cdbfb8,#445275);background:var(--bg);color:var(--ink)}
+.dows{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dows label{justify-items:center;font-size:14px;gap:4px;padding:8px 0;border:1.5px solid var(--line);border-radius:9px;cursor:pointer}
+#toast{position:fixed;inset:auto 16px calc(92px + env(safe-area-inset-bottom,0px));margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:9;min-height:52px}
+#toast button{background:none;border-color:currentColor;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:680px){
+body{padding-bottom:0}
+nav{position:sticky;inset:0 0 auto;padding-bottom:0}nav .wrap{padding-inline:max(16px,3vw);align-items:center;gap:4px}
+nav b{display:block;flex:1;color:#fff;font:700 20px Gabarito,sans-serif}
+nav a{flex:none;display:flex;gap:7px;font-size:15px;padding:15px 11px 12px;border-top:0;border-bottom:3px solid transparent;align-items:center}
+nav svg{width:18px;height:18px}
+.hero{height:350px}.say{margin-inline-start:auto;width:46%;max-width:none;padding-inline-end:clamp(0px,5vw,90px)}
+#toast{bottom:20px}
+.nums{grid-template-columns:repeat(4,minmax(0,1fr))}.nums.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.day{grid-template-columns:150px minmax(0,1fr)}
+}
+@media(max-width:860px){nav b{display:none}nav a{justify-content:center}}
+@media(min-width:680px) and (max-width:860px){nav a{flex:1}}
+@media(min-width:820px){.cols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px}}
+@media(prefers-reduced-motion:no-preference){.win{animation:pop .5s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{from{transform:scale(.94);opacity:.4}}.meter i{transition:width .4s}}
+</style></head><body>
+<nav id="nav" aria-label="Osiot" hidden><div class="wrap"><b>Askel kerrallaan</b>
+<a href="#tanaan"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Tänään</a>
+<a href="#viikko"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 11h16M9 3v4M15 3v4"/></svg>Viikko</a>
+<a href="#seuranta"><svg viewBox="0 0 24 24"><path d="M3 5l6 6 4-3 8 10M21 12v6h-6"/></svg>Seuranta</a>
+<a href="#palkinnot"><svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-6 0-5-5-2-4 2 .6 2 4 2 4s0-3.400 2-4c3-1 4 4-2 4"/></svg>Palkinnot</a>
+<a href="#tavoite"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4h12l-3 4 3 4H6"/></svg>Tavoite</a>
+</div></nav>
+
+<header class="hero" id="hero"><svg id="scene" role="img" aria-label="Portaat laskeutuvat rinnettä järven rantaan, jossa odottaa sauna"></svg>
+<div class="wrap"><div class="say" id="say"><h1>Painonpudotus askel kerrallaan</h1><p style="margin-top:12px">Suunnittele viikko, kirjaa päivä ja palkitse itsesi jokaisesta välitavoitteesta.</p></div></div></header>
+
+<main class="wrap">
+<p id="load" role="status">Haetaan tietojasi…</p>
+
+<section id="v-tanaan" hidden>
+<div><div id="wins"></div>
+<div class="bar between"><button class="sq" data-a="prev" aria-label="Edellinen päivä">‹</button><h2 id="dayname" aria-live="polite"></h2><button class="sq" data-a="next" id="nextday" aria-label="Seuraava päivä">›</button></div></div>
+<div class="cols">
+<div class="stackg">
+<form id="fw" class="panel bar" style="align-items:end"><label style="flex:1;min-width:130px" for="w">Paino, kg<input id="w" inputmode="decimal" autocomplete="off"></label><button class="pri">Tallenna paino</button></form>
+<div id="list" class="stackg"></div>
+</div>
+<div class="stackg">
+<div id="sum" class="stackg"></div>
+<form id="fl" class="panel stackg" autocomplete="off">
+<h3 id="flh">Lisää merkintä</h3>
+<div class="seg" id="kind"><button type="button" data-a="kind" data-v="meal">Ateria</button><button type="button" data-a="kind" data-v="move">Liikunta</button></div>
+<div id="fmeal" class="stackg"><div id="quick" class="chips"></div>
+<label for="mn">Mitä söit?<input id="mn" maxlength="80"></label>
+<div class="f2"><label for="mk">Kalorit, kcal<input id="mk" inputmode="numeric"></label><label for="mp">Proteiini, g<input id="mp" inputmode="decimal"></label></div>
+<label class="chk" id="favl"><input type="checkbox" id="fav">Tallenna pikavalintoihin</label></div>
+<div id="fmove" class="stackg" hidden>
+<label for="vt">Laji<select id="vt"></select></label>
+<label for="vm">Kesto, min<input id="vm" inputmode="numeric"></label><p class="sm mut" id="vk"></p></div>
+<div class="bar"><button class="pri" id="flb">Lisää</button><button type="button" class="ghost" data-a="noedit" id="flc" hidden>Peru</button></div>
+<p class="err" id="fle" role="alert"></p>
+</form></div></div></section>
+
+<section id="v-viikko" hidden>
+<div class="bar between"><button class="sq" data-a="wprev" aria-label="Edellinen viikko">‹</button><h2 id="weekname" aria-live="polite"></h2><button class="sq" data-a="wnext" aria-label="Seuraava viikko">›</button></div>
+<div class="bar"><button data-a="copyweek">Kopioi edellinen viikko</button><button data-a="suggest" data-v="seka">Ehdota viikkoa</button><button data-a="suggest" data-v="kasvis">Ehdota kasvisviikkoa</button></div>
+<p class="sm mut" id="weeksum"></p>
+<div id="week"></div></section>
+
+<section id="v-seuranta" hidden>
+<div class="panel stackg" id="review"></div>
+<div class="nums" id="stats"></div>
+<div class="stackg"><div class="bar between"><h2>Paino</h2><div class="seg" id="range"><button data-a="range" data-v="30">30 pv</button><button data-a="range" data-v="90">90 pv</button><button data-a="range" data-v="9999">Kaikki</button></div></div>
+<p class="cap" id="read" aria-live="off"></p>
+<div class="chart"><svg id="wchart" role="img" aria-label="Painokäyrä. Samat luvut ovat alla taulukossa."></svg></div>
+<details><summary>Näytä punnitukset taulukkona</summary><table><thead><tr><th>Päivä</th><th>Paino</th><th>7 pv keskiarvo</th></tr></thead><tbody id="wtab"></tbody></table></details></div>
+<div class="cols"><div class="stackg"><h2>Kalorit, 14 päivää</h2><p class="cap" id="kcap"></p><div id="kbars"></div></div>
+<div class="stackg"><h2>Suunnitelman toteutuminen</h2><p class="cap">Osuus viikon suunnitelluista aterioista ja treeneistä, jotka merkitsit tehdyiksi.</p><div id="abars"></div></div></div>
+</section>
+
+<section id="v-palkinnot" hidden>
+<div class="bar between"><h2>Välitavoitteet ja palkinnot</h2><button class="pri" data-a="goalnew">Uusi välitavoite</button></div>
+<form id="draft" class="stackg" hidden></form>
+<div id="goals"></div></section>
+
+<section id="v-tavoite" hidden>
+<div class="cols"><form id="fp" class="stackg" autocomplete="off"><h2 id="fph">Aseta tavoite</h2>
+<div class="f2"><label for="ps">Laskentakaava<select id="ps"><option value="f">Nainen</option><option value="m">Mies</option><option value="x">Keskiarvo</option></select></label>
+<label for="pb">Syntymävuosi<input id="pb" inputmode="numeric" maxlength="4"></label>
+<label for="ph">Pituus, cm<input id="ph" inputmode="decimal"></label>
+<label for="pw">Lähtöpaino, kg<input id="pw" inputmode="decimal"></label>
+<label for="pg">Tavoitepaino, kg<input id="pg" inputmode="decimal"></label>
+<label for="pp">Tahti<select id="pp"><option value="0.25">0,25 kg viikossa</option><option value="0.5" selected>0,5 kg viikossa</option><option value="0.75">0,75 kg viikossa</option><option value="1">1 kg viikossa</option></select></label></div>
+<label for="pa">Arjen aktiivisuus<select id="pa"><option value="1.2">Istun paljon, liikun vähän</option><option value="1.375" selected>Kevyttä liikuntaa 1 tai 2 kertaa viikossa</option><option value="1.55">Liikuntaa 3 tai 5 kertaa viikossa</option><option value="1.725">Raskas työ tai treeni lähes joka päivä</option></select></label>
+<p class="err" id="fpe" role="alert"></p>
+<button class="pri" id="fpb">Tallenna tavoite</button></form>
+<div class="stackg"><div class="panel stackg" id="calc"></div>
+<p class="sm mut">Luvut ovat yleisiä arvioita eivätkä korvaa terveydenhuollon ohjausta. Keskustele ammattilaisen kanssa ennen aloittamista, jos olet raskaana, imetät, sinulla on pitkäaikaissairaus tai lääkitys, tai jos taustallasi on syömishäiriö.</p>
+<div class="bar" id="first"><button data-a="restore">Minulla on varmuuskopio</button></div>
+<div id="own" class="stackg" hidden><h3>Omat tiedot</h3><p class="sm mut" id="where"></p><div class="bar"><button data-a="backup" id="bb"></button><button data-a="restore">Palauta varmuuskopio</button><button data-a="copy">Kopioi tiedot (CSV)</button><button data-a="wipe">Poista kaikki tietoni</button></div></div></div></div></section>
+</main>
+
+<dialog id="dplan" aria-labelledby="dph"><form id="fd" autocomplete="off"><h2 id="dph"></h2>
+<div class="seg" id="dkind"><button type="button" data-a="dkind" data-v="meal">Ateria</button><button type="button" data-a="dkind" data-v="move">Liikunta</button></div>
+<div id="dmeal" class="stackg"><div id="dquick" class="chips"></div><label for="dn">Ateria<input id="dn" maxlength="80"></label><div class="f2"><label for="dk">Kalorit, kcal<input id="dk" inputmode="numeric"></label><label for="dp">Proteiini, g<input id="dp" inputmode="decimal"></label></div></div>
+<div id="dmove" class="f2"><label for="dt">Laji<select id="dt"></select></label><label for="dm">Kesto, min<input id="dm" inputmode="numeric"></label></div>
+<div class="dows" id="dows"></div><p class="err" id="fde" role="alert"></p>
+<div class="bar"><button class="pri">Tallenna</button><button type="button" data-a="plandel" id="dpd">Poista</button><button type="button" class="ghost" data-a="close">Peru</button></div></form></dialog>
+
+<dialog id="dgoal" aria-labelledby="dgh"><form id="fg" autocomplete="off"><h2 id="dgh"></h2>
+<label for="gt">Mitä mitataan?<select id="gt"><option value="w">Paino, kg</option><option value="m">Treenien määrä</option><option value="d">Kirjauspäivien määrä</option></select></label>
+<label for="gv"><span id="gvl">Tavoite</span><input id="gv" inputmode="decimal"></label>
+<label for="gr">Palkinto<input id="gr" maxlength="80"></label><div class="chips" id="ideas"></div><p class="err" id="fge" role="alert"></p>
+<div class="bar"><button class="pri">Tallenna</button><button type="button" data-a="goaldel" id="dgd">Poista</button><button type="button" class="ghost" data-a="close">Peru</button></div></form></dialog>
+
+<dialog id="dback" aria-labelledby="dbh"><form id="fb" autocomplete="off"><h2 id="dbh">Palauta varmuuskopio</h2><p>Varmuuskopio korvaa tässä sovelluksessa nyt olevat tiedot.</p><label for="bf">Valitse tiedosto<input type="file" id="bf" accept=".json,application/json,text/plain"></label><label for="bt">Tai liitä kopioitu varmuuskopio<textarea id="bt" spellcheck="false"></textarea></label><p class="err" id="fbe" role="alert"></p><div class="bar"><button class="pri">Palauta</button><button type="button" class="ghost" data-a="close">Peru</button></div></form></dialog>
+
+<dialog id="dask" aria-labelledby="dat"><form method="dialog"><h2 id="dat"></h2><p id="dap"></p><div class="bar"><button class="pri" value="yes" id="day"></button><button class="ghost" value="no">Peru</button></div></form></dialog>
+<div id="toast" role="status" hidden><span id="tt"></span><button data-a="undo" id="tu">Kumoa</button></div>
+
+<script>
+/* Laskenta: puhtaita funktioita, ei riippuvuuksia sivuun */
+const Calc=(()=>{
+const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,
+dt=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)},add=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)},
+diff=(a,b)=>Math.round((dt(b)-dt(a))/864e5),dow=s=>(dt(s).getDay()+6)%7,monday=s=>add(s,-dow(s));
+const num=s=>{const t=String(s??'').replace(/\s/g,'').replace(',','.');return /^\d+(\.\d+)?$/.test(t)?+t:null};
+const items=o=>Object.entries(o?.items||{}).filter(e=>e[1]).map(([id,v])=>({id,...v}));
+const FLOOR={m:1500,f:1200,x:1350},SEX={m:5,f:-161,x:-78};
+function check(p,year){
+ if([p.birth,p.height,p.start,p.goal].some(v=>v==null))return'Täytä kaikki kentät numeroina.';
+ if(p.birth<year-110||p.birth>year)return'Tarkista syntymävuosi.';
+ if(year-p.birth<18)return'Laskuri on tarkoitettu täysi-ikäisille. Kysy alle 18-vuotiaan painoasioista kouluterveydenhuollosta tai lääkäriltä.';
+ if(p.height<120||p.height>230)return'Tarkista pituus senttimetreinä.';
+ if(p.start<35||p.start>350)return'Tarkista lähtöpaino.';
+ const m=(p.height/100)**2;
+ if(p.goal/m<18.5)return`Tavoitepaino olisi alipainoa. Pituudellesi terveen painon alaraja on noin ${Math.ceil(18.5*m)} kg.`;
+ if(p.goal>=p.start)return'Tavoitepainon pitää olla lähtöpainoa pienempi.';
+ return''}
+function plan(p,w,year){
+ const tdee=(10*w+6.25*p.height-5*(year-p.birth)+SEX[p.sex])*p.act,done=w<=p.goal;
+ const raw=tdee-(done?0:p.pace*1100)+(p.adj||0),fl=FLOOR[p.sex],kcal=Math.max(fl,Math.round(raw/50)*50);
+ return{tdee,kcal,done,floored:raw<fl-25,floor:fl,pace:Math.max(0,(tdee-kcal)/1100),protein:Math.round(p.goal*1.5/5)*5,fast:!done&&p.pace>w*.01}}
+const weights=days=>Object.values(days).filter(d=>d.weight).map(d=>({date:d.date,w:d.weight})).sort((a,b)=>a.date<b.date?-1:1);
+function avg(ws,date,n=7){const a=add(date,1-n),x=ws.filter(w=>w.date>=a&&w.date<=date);return x.length?{v:x.reduce((s,w)=>s+w.w,0)/x.length,n:x.length}:null}
+const trend=ws=>ws.map(w=>({...w,avg:avg(ws,w.date).v}));
+const moves=(days,from)=>Object.values(days).filter(d=>d.date>=from).sort((a,b)=>a.date<b.date?-1:1).flatMap(d=>items(d).filter(i=>i.k==='move').map(()=>d.date));
+const logged=(days,from)=>Object.values(days).filter(d=>d.date>=from&&(d.weight||items(d).length)).map(d=>d.date).sort();
+function status(g,p,days){
+ if(g.type==='w'){const t=trend(weights(days)).filter(x=>x.date>=p.date),hit=t.find(x=>x.avg<=g.value+1e-9),now=t.length?t[t.length-1].avg:p.start;
+  return{hit:hit?.date||null,now,frac:hit?1:Math.min(1,Math.max(0,(p.start-now)/Math.max(.1,p.start-g.value))),left:Math.max(0,now-g.value)}}
+ const l=g.type==='m'?moves(days,p.date):logged(days,p.date);
+ return{hit:l[g.value-1]||null,now:l.length,frac:Math.min(1,l.length/g.value),left:Math.max(0,g.value-l.length)}}
+function propose(p){const t=p.start-p.goal,n=t<2?1:Math.min(6,Math.max(2,Math.round(t/3))),out=[];
+ for(let i=1;i<=n;i++){const v=i===n?p.goal:Math.round((p.start-t*i/n)*2)/2;if(v<p.start&&!out.some(o=>o.value===v))out.push({type:'w',value:v})}
+ return[...out,{type:'m',value:10},{type:'d',value:14}]}
+function review(p,days,today,pl){
+ const ws=weights(days),a=avg(ws,today),b=avg(ws,add(today,-7));
+ if(pl.done)return{s:'done'};
+ if(!a||!b||a.n<3||b.n<3)return{s:'wait',a:a?.n||0,b:b?.n||0};
+ const rate=b.v-a.v,last=[...Array(7)].map((_,i)=>days[add(today,-1-i)]).map(d=>items(d).filter(i=>i.k==='meal').reduce((s,i)=>s+(i.kcal||0),0)).filter(x=>x>0);
+ const eat=last.length?last.reduce((x,y)=>x+y,0)/last.length:0,r={rate,eat,logs:last.length};
+ if(p.adjOn&&diff(p.adjOn,today)<7)return{s:'hold',next:add(p.adjOn,7),...r};
+ if(rate>Math.max(pl.pace+.4,a.v*.01))return{s:'fast',...r};
+ if(rate>=pl.pace-.2)return{s:'ok',...r};
+ if(last.length>=4&&eat>pl.kcal+100)return{s:'over',...r};
+ return{s:'slow',canCut:pl.kcal-100>=pl.floor,...r}}
+return{iso,dt,add,diff,dow,monday,num,items,check,plan,weights,avg,trend,moves,logged,status,propose,review}})();
+if(typeof module!=='undefined')module.exports=Calc;
+</script>
+<script>
+{
+const{iso,dt,add,diff,dow,monday,num,items,check,plan,weights,avg,trend,moves,logged,status,propose,review}=Calc;
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const F1=new Intl.NumberFormat('fi-FI',{maximumFractionDigits:1}),F2=new Intl.NumberFormat('fi-FI',{maximumFractionDigits:2}),F0=new Intl.NumberFormat('fi-FI',{maximumFractionDigits:0});
+const kg=n=>F1.format(n),n0=n=>F0.format(n),today=()=>iso(new Date()),year=()=>new Date().getFullYear();
+const DOW=['ma','ti','ke','to','pe','la','su'],DAY=['Maanantai','Tiistai','Keskiviikko','Torstai','Perjantai','Lauantai','Sunnuntai'];
+const dm=s=>{const d=dt(s);return`${d.getDate()}.${d.getMonth()+1}.`},dmy=s=>dm(s)+dt(s).getFullYear();
+const MOVES=[['Reipas kävely',4.3],['Kävely',3.3],['Lihaskunto kotona',3.8],['Kuntosali',5],['Juoksu',8.3],['Pyöräily',6.8],['Hiihto',7],['Uinti',5.8],['Ryhmäliikunta',6],['Jooga tai venyttely',2.5],['Pihatyöt',4],['Muu liikunta',4]];
+const IDEAS=['Hieronta','Uudet lenkkarit','Konsertti tai leffa','Rauhallinen saunailta','Uusi kirja tai peli','Päiväretki','Uusi vaate','Yö mökillä'];
+const FOOD={seka:[['Kaurapuuro, marjat ja raejuusto','Ruisleipä, kananmunat ja kasvikset','Rahka, marjat ja mysli'],['Kanasalaatti ja ruisleipä','Lohikeitto ja ruisleipä','Jauhelihakastike, perunat ja salaatti'],['Hedelmä ja pähkinöitä','Maitorahka ja marjat','Ruisleipä ja juusto'],['Uunilohi, juurekset ja salaatti','Broileriwok ja riisi','Linssikeitto ja ruisleipä','Kalapuikot, perunat ja kasvikset']],
+kasvis:[['Kaurapuuro, marjat ja raejuusto','Ruisleipä, kananmunat ja kasvikset','Soijajogurtti, marjat ja mysli'],['Halloumisalaatti ja ruisleipä','Hernekeitto ja ruisleipä','Härkäpapukastike, perunat ja salaatti'],['Hedelmä ja pähkinöitä','Maitorahka ja marjat','Ruisleipä ja hummus'],['Tofuwok ja riisi','Linssikeitto ja ruisleipä','Uunijuurekset, fetaa ja salaatti','Papuchili ja riisi']]};
+const TICK='<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>';
+const S={profile:null,days:{},weeks:{},dishes:{},goals:{},seen:{}};
+const U={tab:'tanaan',date:null,week:null,kind:'meal',range:90,edit:null,plan:null,goal:null,dirty:false,draftKey:''};
+let db=null,base='',undo=null,tid=0,raf=0;
+const day=()=>U.date||today(),wk=()=>U.week||monday(today()),uid=()=>Math.random().toString(36).slice(2,10);
+const cur=()=>{const t=trend(weights(S.days));return t.length?t[t.length-1].avg:S.profile?.start};
+const P=()=>plan(S.profile,cur(),year());
+
+/* Tallennus: Claudessa oma tili, muualla tämä laite */
+const LOCAL=!window.claude?.use&&(/\.github\.io$|^localhost$|^127\./.test(location.hostname)||location.protocol==='file:'),LK='askel-kerrallaan:';
+const lsGet=k=>{try{return localStorage.getItem(LK+k)}catch{return null}},lsSet=(k,v)=>localStorage.setItem(LK+k,v);
+function localDb(){
+ lsSet('test','1');const subs=new Set,read=()=>{const s=lsGet('data');return s?JSON.parse(s):{}};let m=read();
+ const snap=(id,b)=>({id,exists:!!b,data:()=>b,metadata:{fromCache:false}}),tail=p=>p.split('/').pop(),fire=()=>subs.forEach(f=>f());
+ const merge=(a,b)=>{const o={...a};for(const k in b){const v=b[k];if(v===null)delete o[k];else o[k]=typeof v==='object'&&!Array.isArray(v)?merge(typeof o[k]==='object'?o[k]:{},v):v}return o};
+ const commit=fn=>{const n=read();fn(n);try{lsSet('data',JSON.stringify(n))}catch{throw{code:'quota_exceeded'}}m=n;fire()};
+ const sub=run=>f=>{const g=()=>f(run());subs.add(g);queueMicrotask(g);return()=>subs.delete(g)};
+ addEventListener('storage',e=>{if(e.key===LK+'data'){m=read();fire()}});
+ const doc=p=>({set:async d=>commit(n=>{n[p]=merge({},d)}),update:async d=>commit(n=>{if(!n[p])throw{code:'invalid_argument'};n[p]=merge(n[p],d)}),delete:async()=>commit(n=>{delete n[p]}),onSnapshot:sub(()=>snap(tail(p),m[p]))});
+ const col=(p,o,max=1e9)=>{const run=()=>{let d=Object.keys(m).filter(k=>k.startsWith(p+'/')&&!k.slice(p.length+1).includes('/')).map(k=>snap(tail(k),m[k]));if(o)d.sort((a,b)=>a.data()[o]<b.data()[o]?1:-1);d=d.slice(0,max);return{docs:d,metadata:{fromCache:false}}};return{orderBy:f=>col(p,f,max),limit:k=>col(p,o,k),get:async()=>run(),onSnapshot:sub(run)}};
+ return{doc,collection:p=>col(p)}}
+/* Varmuuskopio: tuodusta tiedostosta otetaan vain tunnetut kentät */
+function dump(){const o={};if(S.profile)o.profile=S.profile;for(const l of['days','weeks','dishes','goals'])for(const[k,v]of Object.entries(S[l]))o[`lists/${l}/${k}`]=v;return JSON.stringify({app:'askel-kerrallaan',v:1,date:today(),docs:o})}
+function parse(t){let j;try{j=JSON.parse(t)}catch{return null}if(j?.app!=='askel-kerrallaan'||!j.docs||typeof j.docs!=='object')return null;
+ const N=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b?v:null,T=v=>typeof v==='string'?v.slice(0,80):'',D=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v:null,ID=/^[\w-]{1,60}$/;
+ const it=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>ID.test(k)&&v&&(v.k==='meal'||v.k==='move')).map(([k,v])=>{const x={k:v.k,n:T(v.n)};for(const[f,b]of[['kcal',9000],['p',1000],['min',1000],['d',6]]){const n=N(v[f],0,b);if(n!==null)x[f]=n}return[k,x]}));
+ const p=j.docs.profile;if(!p||!D(p.date))return null;
+ const q={sex:['f','m','x'].includes(p.sex)?p.sex:'x',birth:N(p.birth,1900,2100),height:N(p.height,100,250),start:N(p.start,30,400),goal:N(p.goal,30,400),pace:N(p.pace,.1,1)??.5,act:N(p.act,1,2)??1.375,date:p.date,adj:N(p.adj,-1000,1000)??0,adjOn:D(p.adjOn)};if(check(q,year()))return null;
+ const out={profile:q};for(const[k,v]of Object.entries(j.docs)){const m=/^lists\/(days|weeks|dishes|goals)\/([\w-]{1,60})$/.exec(k);if(!m||!v||typeof v!=='object')continue;
+  if(m[1]==='days'||m[1]==='weeks'){if(!D(m[2]))continue;out[k]={date:m[2],items:it(v.items)};if(m[1]==='days'&&N(v.weight,35,350))out[k].weight=v.weight}
+  else if(m[1]==='dishes')out[k]={n:T(v.n),kcal:N(v.kcal,0,9000)??0,p:N(v.p,0,1000)};
+  else if(['w','m','d'].includes(v.type)&&N(v.value,1,5000))out[k]={type:v.type,value:v.value,reward:T(v.reward),claimed:D(v.claimed)}}
+ return out}
+async function wipeAll(){for(const l of['days','weeks','dishes','goals'])for(;;){const q=await db.collection(base+'lists/'+l).limit(200).get();if(!q.docs.length)break;for(const x of q.docs)if(!await del('lists/'+l+'/'+x.id))throw 0}return del('profile')}
+const chains={};
+const known=path=>{const[a,b,c]=path.split('/');return a==='profile'?!!S.profile:!!S[b]?.[c]};
+function queue(path,fn){const p=(chains[path]||Promise.resolve()).catch(()=>{}).then(()=>{if(!db)throw{code:'none'};return fn(db.doc(base+path))});chains[path]=p;
+ return p.then(()=>true,e=>{toast(e?.code==='quota_exceeded'?'Tallennustila on täynnä. Poista vanhoja merkintöjä.':'Tallennus ei onnistunut. Tarkista yhteys ja yritä uudelleen.');return false})}
+const save=(path,patch)=>queue(path,async r=>{if(known(path))return r.update(patch);try{await r.update(patch)}catch(e){if(e?.code!=='invalid_argument')throw e;await r.set(patch)}});
+const put=(path,data)=>queue(path,r=>r.set(data)),del=path=>queue(path,r=>r.delete());
+const saveDay=(d,patch)=>save('lists/days/'+d,{date:d,...patch}),saveWeek=(w,its)=>save('lists/weeks/'+w,{date:w,items:its});
+const strip=({id,...r})=>r;
+
+function toast(t,u){$('tt').textContent=t;undo=u||null;$('tu').hidden=!u;$('toast').hidden=false;clearTimeout(tid);tid=setTimeout(()=>$('toast').hidden=true,u?8000:4500)}
+const memo=new WeakMap;
+function html(el,s){if(memo.get(el)===s)return;const k=el.contains(document.activeElement)&&document.activeElement.dataset.k;el.innerHTML=s;memo.set(el,s);if(k)el.querySelector(`[data-k="${CSS.escape(k)}"]`)?.focus()}
+const press=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
+const goalsList=()=>Object.entries(S.goals).map(([id,g])=>({id,...g,...status(g,S.profile,S.days)}));
+const gname=g=>g.type==='w'?kg(g.value)+' kg':g.type==='m'?g.value+' treeniä':g.value+' kirjauspäivää';
+const sorted=()=>goalsList().sort((a,b)=>a.type===b.type?(a.type==='w'?b.value-a.value:a.value-b.value):'wmd'.indexOf(a.type)-'wmd'.indexOf(b.type));
+
+/* Portaat rantaan */
+function scene(){
+ const el=$('scene'),W=el.clientWidth,H=el.clientHeight;if(!W)return;
+ const p=S.profile,small=W<680,s=small?.72:1;
+ let m=[{t:'',v:0},{},{},{},{}],pos=0;
+ if(p){const own=sorted(),g=(own.length?own:propose(p)).filter(g=>g.type==='w'&&g.value<p.start);m=[{t:kg(p.start),v:p.start,hit:1},...g.map(g=>({t:kg(g.value),v:g.value,hit:g.hit,gift:g.reward}))];
+  if(m[m.length-1].v>p.goal)m.push({t:kg(p.goal),v:p.goal,hit:cur()<=p.goal});
+  const c=cur();for(let i=1;i<m.length;i++){if(c<=m[i].v)pos=i;else{pos=i-1+Math.max(0,(m[i-1].v-c)/(m[i-1].v-m[i].v));break}}}
+ const n=m.length-1,x0=W*(small?.075:.05),x1=W*(small?.68:.66),y0=H*(small?.55:.3),y1=H*.8,X=i=>x0+(x1-x0)*i/n,Y=i=>y0+(y1-y0)*i/n,lw=Math.min(40,(x1-x0)/n*.56),sh=H*.73;
+ let o=`<circle cx="${W*(small?.8:.46)}" cy="${sh-34*s}" r="${42*s}" fill="var(--sun)"/>`;
+ let far=`M0 ${sh}`;for(let i=0;i<=26;i++)far+=`L${W*i/26} ${sh-16-10*Math.abs(Math.sin(i*1.7))-6*Math.sin(i*.6)}`;
+ o+=`<path d="${far}L${W} ${sh}Z" fill="var(--far)"/><rect y="${sh}" width="${W}" height="${H-sh}" fill="var(--water)"/>`;
+ for(let i=0;i<5;i++)o+=`<rect x="${W*(small?.8:.46)-(26-i*3)*s}" y="${sh+7+i*11}" width="${(52-i*6)*s}" height="3" rx="1.500" fill="var(--sun)" opacity=".75"/>`;
+ // rantasauna
+ const sx=W-(small?88:170),sy=H*.8;
+ o+=`<path d="M${sx-46*s} ${H}Q${sx-20*s} ${sy-4} ${sx+20*s} ${sy}L${W} ${sy-10}V${H}Z" fill="var(--hill)"/><g transform="translate(${sx} ${sy-64*s}) scale(${s*1.15})"><path d="M70-30q-9-12 1-20t0-20" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" opacity=".55"/><rect x="64" y="-28" width="12" height="26" fill="var(--hill2)"/><rect x="6" y="8" width="82" height="50" fill="var(--wood2)"/>${[14,22,30,38,46].map(y=>`<rect x="2" y="${y}" width="90" height="5" rx="2.500" fill="var(--wood)" opacity=".5"/>`).join('')}<path d="M-6 12L47-22 100 12 94 18 47-12 0 18Z" fill="var(--hill2)"/><rect x="16" y="22" width="20" height="36" fill="var(--hill)"/><rect x="50" y="24" width="24" height="18" fill="var(--sun)"/><path d="M62 24v18M50 33h24" stroke="var(--wood2)" stroke-width="2"/></g>`;
+ // rinne
+ o+=`<path d="M0 ${Y(0)+2}L${X(0)+lw/2} ${Y(0)+7}`;for(let i=1;i<=n;i++)o+=`L${X(i)-lw/2} ${Y(i)+7}L${X(i)+lw/2} ${Y(i)+7}`;
+ o+=`Q${x1+lw+26} ${H*.86} ${x1+lw+30} ${H}L0 ${H}Z" fill="var(--hill)"/><path d="M0 ${H*.86}Q${W*.3} ${H*.84} ${W*.52} ${H}L0 ${H}Z" fill="var(--hill2)"/>`;
+ o+=`<path d="M${x1} ${y1+3}H${sx-8*s}" stroke="var(--wood)" stroke-width="6"/>`+(small?[]:[.25,.6]).map(k=>`<path d="M${x1+lw/2+(sx-x1-lw/2)*k} ${y1+4}v14" stroke="var(--wood2)" stroke-width="4"/>`).join('');
+ for(let i=0;i<n;i++){const a=X(i)+lw/2,b=X(i+1)-lw/2,c=Y(i),d=Y(i+1);const N=Math.max(3,Math.round((b-a)/30));let st=`M${a} ${c}`;for(let k=1;k<=N;k++)st+=`V${c+(d-c)*k/N}H${a+(b-a)*k/N}`;o+=`<path d="${st}V${d+7}L${a} ${c+7}Z" fill="var(--wood2)"/><path d="${st}" fill="none" stroke="var(--wood)" stroke-width="2.500"/>`}
+ m.forEach((q,i)=>{const x=X(i),y=Y(i);o+=`<rect x="${x-lw/2}" y="${y-2}" width="${lw}" height="7" rx="1.500" fill="var(--wood)"/>`;
+  if(q.gift){const g=small?14:18,gx=x+lw/2-g;o+=`<g transform="translate(${gx} ${y-2-g})"><rect width="${g}" height="${g}" rx="2" fill="${q.hit?'var(--berry)':'#fff'}"/><path d="M${g/2} 0V${g}M0 ${g*.4}H${g}" stroke="${q.hit?'#fff':'#c2164a'}" stroke-width="2.500"/><path d="M${g/2} 0q-8-9-7-3t7 3q8-9 7-3t-7 3" fill="none" stroke="${q.hit?'var(--berry)':'#c2164a'}" stroke-width="2"/></g>`}
+  if(q.t)o+=`<text x="${x}" y="${y+22}" text-anchor="middle" font-size="${small?13:15}" font-weight="600" fill="#fff" font-family="Figtree,sans-serif">${q.t}</text>`});
+ const i=Math.min(n-1,Math.floor(pos)),k=pos-i,px=X(i)+(X(i+1)-X(i))*k-(small?4:7),py=Y(i)+(Y(i+1)-Y(i))*k-2;
+ o+=`<g transform="translate(${px} ${py}) scale(${small?.85:1.1})"><path d="M-2-18L-7 0M2-18L8-3" stroke="#14213a" stroke-width="5" stroke-linecap="round"/><path d="M-6-36q6-5 12 0l1 19H-7Z" fill="#c2164a"/><path d="M5-33L12-22" stroke="#c2164a" stroke-width="4.500" stroke-linecap="round"/><circle cx="1" cy="-45" r="6.500" fill="#8f5637"/><path d="M-6-46a7 7 0 0 1 14-1Z" fill="#14213a"/></g>`;
+ el.innerHTML=o}
+
+function rHero(){const p=S.profile;if(!p)return;const c=cur(),g=sorted().filter(g=>g.type==='w'&&!g.hit)[0],lost=p.start-c;
+ const a=c<=p.goal?'Olet perillä. Tavoitepaino on saavutettu.':g?`${kg(g.left)} kg seuraavaan välitavoitteeseen ${kg(g.value)} kg.`:`${kg(c-p.goal)} kg tavoitteeseen ${kg(p.goal)} kg.`;
+ html($('say'),`<h1 class="sr">Painonpudotus askel kerrallaan</h1><p>${lost>.05?`Pudotettu ${kg(lost)} kg, paino nyt`:'Paino nyt'}</p><div class="big">${kg(c)} kg</div><p style="margin-top:6px">${a}${g?.reward?` Palkintona ${esc(g.reward.charAt(0).toLowerCase()+g.reward.slice(1))}.`:''}</p>`)}
+
+function rDay(){const d=day(),t=today(),D=S.days[d],log=items(D),pl=P();
+ $('dayname').textContent=(d===t?'Tänään':d===add(t,-1)?'Eilen':DAY[dow(d)])+' '+dm(d);$('nextday').disabled=d>=t;$('nextday').style.opacity=d>=t?.35:1;
+ if(document.activeElement!==$('w')&&$('w').dataset.d!==d+(D?.weight||'')){$('w').value=D?.weight?kg(D.weight):'';$('w').dataset.d=d+(D?.weight||'')}
+ html($('wins'),(l=>l&&`<div class="win">${l}</div>`)(sorted().filter(g=>g.hit&&!g.claimed).map(g=>`<div class="wr"><div><h3>${gname(g)} saavutettu</h3><p>${g.reward?'Palkintosi: '+esc(g.reward):'Hienoa työtä.'}</p></div><button data-a="claim" data-id="${g.id}">${g.reward?'Lunasta':'Kuittaa'}</button></div>`).join('')));
+ const planned=items(S.weeks[monday(d)]).filter(i=>i.d===dow(d)),ids=new Set(planned.map(i=>i.id));
+ const row=(i,done,pln)=>`<li><button class="t" data-a="${pln?'tick':'edit'}" data-id="${i.id}" data-k="t${i.id}"${pln?` aria-pressed="${done}"`:''}><span class="box ${done?'on':''}">${done?TICK:''}</span><span>${esc(i.n)}<small>${det(i)}</small></span></button>${pln&&!done?'':`<button class="ghost" data-a="edit" data-id="${i.id}" data-k="e${i.id}">Muokkaa</button>`}${pln?'':`<button class="ghost sq" data-a="rm" data-id="${i.id}" aria-label="Poista ${esc(i.n)}">×</button>`}</li>`;
+ const grp=(k,h,e)=>{const a=planned.filter(i=>i.k===k),b=log.filter(i=>i.k===k&&!ids.has(i.id));return`<div><h3>${h}</h3>${a.length+b.length?`<ul class="items">${a.map(i=>row({...i,...(D?.items?.[i.id]||{})},!!D?.items?.[i.id],1)).join('')}${b.map(i=>row(i,true,0)).join('')}</ul>`:`<p class="mut" style="padding:8px 0">${e}</p>`}</div>`};
+ html($('list'),grp('meal','Ateriat','Ei aterioita vielä. Lisää merkintä tai suunnittele viikko.')+grp('move','Liikunta','Ei liikuntaa tälle päivälle.'));
+ const ea=log.filter(i=>i.k==='meal').reduce((a,i)=>[a[0]+(i.kcal||0),a[1]+(i.p||0)],[0,0]),mi=log.filter(i=>i.k==='move').reduce((a,i)=>a+(i.min||0),0),left=pl.kcal-ea[0];
+ html($('sum'),`<div class="bar between"><span class="big" style="font-size:32px;font-weight:700">${left>=0?n0(left)+' kcal jäljellä':n0(-left)+' kcal yli'}</span><span class="mut">${mi?mi+' min liikuntaa':''}</span></div>
+ <div class="stackg" style="gap:5px"><div class="bar between sm"><span>Kalorit</span><span>${n0(ea[0])} / ${n0(pl.kcal)} kcal</span></div><div class="meter"><i style="width:${Math.min(100,ea[0]/pl.kcal*100)}%"></i></div></div>
+ <div class="stackg" style="gap:5px"><div class="bar between sm"><span>Proteiini</span><span>${n0(ea[1])} / ${pl.protein} g</span></div><div class="meter"><i style="width:${Math.min(100,ea[1]/pl.protein*100)}%"></i></div></div>`);
+ rForm()}
+const det=i=>i.k==='meal'?[i.kcal!=null&&n0(i.kcal)+' kcal',i.p!=null&&n0(i.p)+' g proteiinia'].filter(Boolean).join(', '):[i.min+' min',i.kcal&&'noin '+n0(i.kcal)+' kcal'].filter(Boolean).join(', ');
+const burn=(n,min)=>Math.round((MOVES.find(m=>m[0]===n)?.[1]||4)*(cur()||75)*min/60/5)*5;
+function rForm(){press('kind',U.kind);$('fmeal').hidden=U.kind!=='meal';$('fmove').hidden=U.kind!=='move';$('kind').hidden=!!U.edit;$('favl').hidden=!!U.edit;$('flc').hidden=!U.edit;$('flh').textContent=U.edit?'Muokkaa merkintää':'Lisää merkintä';$('flb').textContent=U.edit?'Tallenna muutos':'Lisää';
+ const ds=Object.entries(S.dishes).sort((a,b)=>a[1].n.localeCompare(b[1].n,'fi'));
+ html($('quick'),U.edit?'':ds.map(([id,x])=>`<button type="button" data-a="quick" data-id="${esc(id)}">${esc(x.n)}</button>`).join('')+(ds.length?`<button type="button" class="ghost" data-a="dishes">${U.trim?'Valmis':'Poista valintoja'}</button>`:''));
+ if(U.trim)$('quick').querySelectorAll('[data-a=quick]').forEach(b=>b.textContent=b.textContent.replace(/^(× )?/,'× '));else $('quick').querySelectorAll('[data-a=quick]').forEach(b=>b.textContent=b.textContent.replace(/^× /,''));
+ const m=num($('vm').value);$('vk').textContent=m?`Kulutus noin ${n0(burn($('vt').value,m))} kcal. Sitä ei lisätä päivän kaloreihin, koska liikunta on jo mukana tavoitteessa.`:''}
+
+function rWeek(){const w=wk(),its=items(S.weeks[w]),pl=P(),t=today();
+ $('weekname').textContent=w===monday(t)?'Tämä viikko':w===add(monday(t),7)?'Ensi viikko':`Viikko ${dm(w)} alkaen`;
+ const mv=its.filter(i=>i.k==='move');$('weeksum').textContent=`Kaloritavoite ${n0(pl.kcal)} kcal päivässä.`+(mv.length?` Liikuntaa suunniteltu ${mv.length} kertaa, yhteensä ${n0(mv.reduce((a,i)=>a+(i.min||0),0))} min.`:its.length?'':' Viikko on tyhjä. Lisää ateriat ja treenit itse tai aloita ehdotuksesta, jota voit muokata.');
+ html($('week'),DAY.map((n,d)=>{const date=add(w,d),x=its.filter(i=>i.d===d),kc=x.filter(i=>i.k==='meal').reduce((a,i)=>a+(i.kcal||0),0);
+ return`<div class="day ${date===t?'now':''}"><div><h3>${n} ${dm(date)}</h3>${kc?`<span class="sm mut">${n0(kc)} kcal</span>`:''}</div><div class="chips">${x.map(i=>`<button class="${i.k==='move'?'mv':''} ${S.days[date]?.items?.[i.id]?'ok':''}" data-a="planedit" data-id="${i.id}" data-k="p${i.id}">${esc(i.n)}${i.k==='move'?', '+i.min+' min':''}</button>`).join('')}<button data-a="planadd" data-v="${d}" data-k="a${d}" aria-label="Lisää, ${n}">+ Lisää</button></div></div>`}).join(''))}
+
+function rGoals(){const p=S.profile,list=sorted(),none=!list.length;
+ const dr=$('draft');dr.hidden=!(none&&S.seen.goals);
+ if(none&&S.seen.goals){const key=[p.start,p.goal].join();if(U.draftKey!==key){U.draftKey=key;U.draft=propose(p);
+  dr.innerHTML=`<p>Tässä on ehdotus. Keksi jokaiselle palkinto, jota oikeasti odotat. Mukana on myös treenien ja kirjausten tavoitteet, koska niihin voit vaikuttaa silloinkin, kun vaaka junnaa.</p><div class="drg"><datalist id="idl">${IDEAS.map(i=>`<option>${i}`).join('')}</datalist>`+U.draft.map((g,i)=>`<label for="dr${i}">${gname(g)}<input id="dr${i}" list="idl" maxlength="80" placeholder="esim. ${IDEAS[i%IDEAS.length].toLowerCase()}"></label>`).join('')+`</div><div><button class="pri">Tallenna välitavoitteet</button></div>`}}
+ const real=rate();
+ html($('goals'),list.map(g=>{let s;if(g.claimed)s=`Saavutettu ${dmy(g.hit||g.claimed)}, ${g.reward?'palkinto lunastettu '+dm(g.claimed):'kuitattu'}`;else if(g.hit)s=`Saavutettu ${dmy(g.hit)}`;
+  else if(g.type==='w'){const v=real||P().pace;s=`${kg(g.left)} kg jäljellä`+(v>.05?`, arviolta ${dmy(add(today(),Math.ceil(g.left/v*7)))}`:'')}else s=`${g.now} / ${g.value}`;
+  return`<div class="goal"><div><div class="big">${gname(g)}</div><p>${g.reward?esc(g.reward):'<span class="mut">Ei palkintoa vielä</span>'}</p><span class="sm ${g.hit?'tag':'mut'}">${s}</span></div><div class="bar">${g.hit&&!g.claimed?`<button class="pri" data-a="claim" data-id="${g.id}">${g.reward?'Lunasta':'Kuittaa'}</button>`:''}<button data-a="goaledit" data-id="${g.id}" data-k="g${g.id}">Muokkaa</button></div><div class="meter"><i style="width:${(g.hit?1:g.frac)*100}%"></i></div></div>`}).join(''))}
+function rate(){const ws=weights(S.days),t=today(),a=avg(ws,t),b=avg(ws,add(t,-14));return a&&b&&a.n>2&&b.n>2&&b.v-a.v>.1?(b.v-a.v)/2:0}
+
+function rTrack(){const p=S.profile,pl=P(),r=review(p,S.days,today(),pl),t=today();
+ const ch=r.rate!=null?(r.rate>=0?`Keskipaino laski viikossa ${F2.format(r.rate)} kg.`:`Keskipaino nousi viikossa ${F2.format(-r.rate)} kg.`):'';
+ const T={done:['Tavoitepaino on saavutettu',`Kaloritavoite on nyt ylläpitotasolla, ${n0(pl.kcal)} kcal päivässä.`,''],
+ wait:['Viikkokatsaus tarvitsee lisää punnituksia',`Punnitse itsesi vähintään 3 kertaa viikossa kahden viikon ajan. Viimeisen 7 päivän punnitukset: ${r.a}, sitä edeltävän viikon: ${r.b}.`,''],
+ hold:['Muutos on käynnissä',`${ch} Muutit kaloritavoitetta ${p.adjOn?dm(p.adjOn):''} Seuraava arvio tehdään ${r.next?dm(r.next):''}`,''],
+ ok:['Suunnitelma toimii',`${ch} Jatka samalla kaloritavoitteella, ${n0(pl.kcal)} kcal.`,''],
+ fast:['Paino laskee liian nopeasti',`${ch} Syö hieman enemmän, jotta lihakset säilyvät ja jaksat.`,'<button class="pri" data-a="adj" data-v="150">Nosta tavoitetta 150 kcal</button>'],
+ over:['Syönti ylitti tavoitteen',`${ch} Söit keskimäärin ${n0(r.eat||0)} kcal päivässä, tavoite on ${n0(pl.kcal)} kcal. Tavoitetta ei kannata vielä laskea. Suunnittele ensi viikon ateriat etukäteen.`,'<a class="btn" style="text-decoration:none" href="#viikko">Suunnittele viikko</a>'],
+ slow:['Paino laskee suunniteltua hitaammin',`${ch} Tavoitetahti on ${F2.format(pl.pace)} kg viikossa. Valitse yksi muutos ja katso viikko.`,(r.canCut?'<button class="pri" data-a="adj" data-v="-100">Laske tavoitetta 100 kcal</button>':'')+'<button data-a="walks">Lisää 2 kävelyä ensi viikkoon</button>']}[r.s];
+ html($('review'),`<h2>${T[0]}</h2><p>${T[1]}</p>${T[2]?`<div class="bar">${T[2]}</div>`:''}`);
+ const c=cur(),mv=moves(S.days,p.date),l=logged(S.days,p.date);
+ html($('stats'),[[p.start-c>=0?'Pudotettu':'Noussut',kg(Math.abs(p.start-c))+' kg'],['Tavoitteeseen',kg(Math.max(0,c-p.goal))+' kg'],['Treenejä',mv.length],['Kirjauspäiviä',l.length]].map(x=>`<div><span class="mut sm">${x[0]}</span><div class="big">${x[1]}</div></div>`).join(''));
+ press('range',U.range);
+ const tr=trend(weights(S.days));html($('wtab'),tr.slice(-60).reverse().map(x=>`<tr><td>${dmy(x.date)}</td><td>${kg(x.w)} kg</td><td>${kg(x.avg)} kg</td></tr>`).join(''));
+ const kd=[...Array(14)].map((_,i)=>{const d=add(t,-i);return[d,items(S.days[d]).filter(i=>i.k==='meal').reduce((a,i)=>a+(i.kcal||0),0)]}),mx=Math.max(pl.kcal*1.25,...kd.map(k=>k[1]));
+ $('kcap').textContent=`Pystyviiva on nykyinen tavoite, ${n0(pl.kcal)} kcal.`;
+ html($('kbars'),kd.map(([d,k])=>`<div class="hb"><span>${DOW[dow(d)]} ${dm(d)}</span><span class="track">${k?`<i style="width:${k/mx*100}%"></i>`:''}<u style="left:${pl.kcal/mx*100}%"></u></span><span>${k?n0(k)+' kcal':'<span class="mut">ei tietoa</span>'}</span></div>`).join(''));
+ const ab=[...Array(6)].map((_,i)=>{const w=add(monday(t),-7*i),x=items(S.weeks[w]).filter(j=>add(w,j.d)<=t);return[w,x.length,x.filter(j=>S.days[add(w,j.d)]?.items?.[j.id]).length]}).filter(a=>a[1]);
+ html($('abars'),ab.length?ab.map(([w,n,k])=>`<div class="hb"><span>vk ${dm(w)}</span><span class="track" style="background:var(--soft)"><i style="width:${k/n*100}%"></i></span><span>${Math.round(k/n*100)} % (${k}/${n})</span></div>`).join(''):'<p class="mut">Näet toteutuman, kun olet suunnitellut ensimmäisen viikon.</p>');
+ chart()}
+let hover=null;
+function chart(){const el=$('wchart'),W=el.clientWidth,H=290;if(!W||!S.profile)return;const p=S.profile,t=today(),from=add(t,-U.range),tr=trend(weights(S.days)).filter(x=>x.date>=from);
+ if(!tr.length){el.innerHTML='<text x="0" y="24">Käyrä alkaa ensimmäisestä punnituksesta.</text>';$('read').textContent='';return}
+ const a=tr[0].date,span=Math.max(6,diff(a,t)),gs=sorted().filter(g=>g.type==='w'),lo0=Math.min(...tr.map(x=>x.w)),hi=Math.ceil(Math.max(...tr.map(x=>x.w))+.4);
+ const nx=gs.filter(g=>!g.hit)[0]?.value??p.goal,lo=Math.floor(Math.min(lo0,nx)-.6),R=58,T=10,B=26,X=d=>6+(W-R-6)*diff(a,d)/span,Y=v=>T+(H-T-B)*(hi-v)/(hi-lo);
+ let o='';const st=Math.max(1,Math.ceil((hi-lo)/5));for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)o+=`<path d="M0 ${Y(v)}H${W-R}" stroke="var(--line)"/><text x="${W-R+8}" y="${Y(v)+4}">${Math.abs(v-nx)<st*.45?'':kg(v)}</text>`;
+ [...gs.map(g=>g.value),p.goal].filter((v,i,z)=>z.indexOf(v)===i&&v>=lo&&v<=hi).forEach(v=>{o+=`<path d="M0 ${Y(v)}H${W-R}" stroke="var(--berry)" stroke-width="1.500" opacity="${v===nx?1:.4}"/>`;if(v===nx)o+=`<text x="${W-R+8}" y="${Y(v)+4}" style="fill:var(--ink);font-weight:600">${kg(v)} kg</text>`});
+ const nt=W<500?3:5;for(let i=0;i<nt;i++){const d=add(a,Math.round(span*i/(nt-1)));o+=`<text x="${X(d)}" y="${H-6}" text-anchor="${i?i===nt-1?'end':'middle':'start'}">${dm(d)}</text>`}
+ o+=tr.map(x=>`<circle cx="${X(x.date)}" cy="${Y(x.w)}" r="3" fill="var(--blue)" opacity=".38"/>`).join('')+`<path d="${tr.map((x,i)=>(i?'L':'M')+X(x.date)+' '+Y(x.avg)).join('')}" fill="none" stroke="var(--blue)" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"/>`;
+ const h=tr.find(x=>x.date===hover)||tr[tr.length-1];
+ if(hover)o+=`<path d="M${X(h.date)} ${T}V${H-B}" stroke="var(--mut)"/>`;o+=`<circle cx="${X(h.date)}" cy="${Y(h.avg)}" r="5" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"/>`;
+ el.innerHTML=o;$('read').textContent=`${dmy(h.date)}: punnitus ${kg(h.w)} kg, 7 päivän keskiarvo ${kg(h.avg)} kg. Pisteet ovat punnituksia, viiva keskiarvo ja punaiset viivat välitavoitteita.`;
+ el.onpointermove=e=>{const m=e.clientX-el.getBoundingClientRect().left,n=tr.reduce((q,x)=>Math.abs(X(x.date)-m)<Math.abs(X(q.date)-m)?x:q);if(n.date!==hover){hover=n.date;chart()}};el.onpointerleave=()=>{if(hover){hover=null;chart()}}}
+
+const readP=()=>({sex:$('ps').value,birth:num($('pb').value),height:num($('ph').value),start:num($('pw').value),goal:num($('pg').value),pace:+$('pp').value,act:+$('pa').value});
+function rProfile(){const s=S.profile;$('fph').textContent=s?'Tavoite':'Aseta tavoite';$('fpb').textContent=s?'Tallenna muutokset':'Tallenna ja valitse palkinnot';$('own').hidden=!s;$('first').hidden=!!s;$('bb').textContent=LOCAL?'Tallenna varmuuskopio':'Kopioi varmuuskopio';
+ $('where').textContent=LOCAL?'Merkinnät tallentuvat vain tähän laitteeseen. Ne katoavat, jos poistat sovelluksen tai tyhjennät selaimen tiedot, joten tallenna varmuuskopio säännöllisesti.'+(lsGet('backup')?` Viimeisin varmuuskopio: ${dmy(lsGet('backup'))}.`:' Varmuuskopiota ei ole vielä tallennettu.'):'Merkinnät tallentuvat omaan tiliisi. Muut, joille jaat sivun, eivät näe niitä.';
+ if(s&&!U.dirty){const v={ps:s.sex,pb:s.birth,ph:kg(s.height),pw:kg(s.start),pg:kg(s.goal),pp:s.pace,pa:s.act};for(const i in v)if(document.activeElement!==$(i))$(i).value=v[i]}
+ const p=readP(),e=check(p,year());
+ if(e){html($('calc'),'<h3>Päivän kaloritavoite</h3><p>Lasketaan, kun kaikki kentät on täytetty.</p>');return}
+ const c=s&&s.start===p.start?cur():p.start,r=plan({...p,adj:s?.adj||0},c,year()),wks=r.pace>.05?(c-p.goal)/r.pace:0;
+ html($('calc'),`<h3>Päivän tavoite</h3><div class="nums two"><div><div class="big">${n0(r.kcal)}</div><span class="mut sm">kcal</span></div><div><div class="big">${r.protein} g</div><span class="mut sm">proteiinia</span></div></div>
+ <p>${r.done?'Olet tavoitepainossa, joten luku on ylläpitotaso.':`Kulutat arviolta ${n0(Math.round(r.tdee/50)*50)} kcal päivässä. Tällä tavoitteella paino laskee noin ${F2.format(r.pace)} kg viikossa`+(wks?` ja olet perillä arviolta ${dmy(add(today(),Math.ceil(wks*7)))}.`:'.')}</p>
+ ${r.floored?`<p class="err">Valittu tahti veisi alle ${n0(r.floor)} kcal rajan, joten tavoite pysyy siinä ja paino laskee hitaammin.</p>`:''}${r.fast?'<p class="err">Tahti on yli 1 % painostasi viikossa. Hitaampi tahti säästää lihasta ja on helpompi pitää.</p>':''}${s?.adj?`<p class="sm mut">Mukana viikkokatsauksen muutos ${s.adj>0?'+':'−'}${Math.abs(s.adj)} kcal.</p>`:''}`)}
+
+function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
+ if(!S.seen.profile){return}
+ const p=S.profile,tab=p?U.tab:'tavoite';$('load').hidden=true;$('nav').hidden=!p;
+ ['tanaan','viikko','seuranta','palkinnot','tavoite'].forEach(t=>$('v-'+t).hidden=t!==tab);
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('hero').hidden=!!p&&tab!=='tanaan'&&tab!=='palkinnot';
+ if(p)rHero();
+ if(tab==='tavoite')rProfile();else({tanaan:rDay,viikko:rWeek,seuranta:rTrack,palkinnot:rGoals})[tab]();
+ if(!$('hero').hidden)scene()})}
+function route(){const h=location.hash.slice(1);if($('v-'+h)){if(U.tab!==h){U.tab=h;scrollTo(0,0)}}render()}
+
+/* Toiminnot */
+function kind(k){U.kind=k;$('fle').textContent=''}
+function openPlan(it,d){U.plan=it?{id:it.id,k:it.k}:{id:null,k:'meal'};$('dph').textContent=it?'Muokkaa suunnitelmaa':'Lisää suunnitelmaan';$('dpd').hidden=!it;$('dkind').hidden=!!it;$('fde').textContent='';
+ $('dn').value=it?.k==='meal'?it.n:'';$('dk').value=it?.k==='meal'?it.kcal??'':'';$('dp').value=it?.p??'';$('dt').value=it?.k==='move'?it.n:MOVES[0][0];$('dm').value=it?.min??30;
+ $('dows').innerHTML=DOW.map((n,i)=>`<label for="dw${i}">${n}<input type="${it?'radio':'checkbox'}" name="dw" id="dw${i}" value="${i}" style="width:22px;min-height:22px;height:22px;margin:0;accent-color:var(--berry)" ${i===(it?it.d:d)?'checked':''}></label>`).join('');
+ $('dquick').innerHTML=Object.entries(S.dishes).map(([id,x])=>`<button type="button" data-a="dquick" data-id="${esc(id)}">${esc(x.n)}</button>`).join('');dkind();$('dplan').showModal()}
+function dkind(){press('dkind',U.plan.k);$('dmeal').hidden=U.plan.k!=='meal';$('dmove').hidden=U.plan.k!=='move'}
+function openGoal(g){U.goal=g?.id||null;$('dgh').textContent=g?'Muokkaa välitavoitetta':'Uusi välitavoite';$('dgd').hidden=!g;$('fge').textContent='';$('gt').value=g?.type||'w';$('gv').value=g?kg(g.value):'';$('gr').value=g?.reward||'';glabel();$('dgoal').showModal()}
+const glabel=()=>$('gvl').textContent={w:'Tavoitepaino, kg',m:'Kuinka monta treeniä?',d:'Kuinka monta kirjauspäivää?'}[$('gt').value];
+function ask(t,p,y){$('dat').textContent=t;$('dap').textContent=p;$('day').textContent=y;const d=$('dask');d.returnValue='no';d.showModal();return new Promise(r=>d.addEventListener('close',()=>r(d.returnValue==='yes'),{once:true}))}
+const fill=x=>{$('mn').value=x.n;$('mk').value=x.kcal??'';$('mp').value=x.p??''};
+const meal=(n,k,p)=>{const o={k:'meal',n:$(n).value.trim(),kcal:num($(k).value),p:$(p).value.trim()?num($(p).value):null};
+ return!o.n?'Kirjoita aterian nimi.':o.kcal==null||o.kcal>9000?'Anna kalorit numerona.':$(p).value.trim()&&o.p==null?'Anna proteiini numerona tai jätä tyhjäksi.':o};
+const move=(n,m)=>{const v=num($(m).value);return!v||v>1000?'Anna kesto minuutteina.':{k:'move',n:$(n).value,min:v,kcal:burn($(n).value,v)}};
+async function fillWeek(list,msg){const w=wk(),old=items(S.weeks[w]);if(old.length&&!await ask('Korvataanko viikon suunnitelma?','Viikolla on jo suunnitelma. Päivien kirjaukset säilyvät.','Korvaa'))return;
+ const its={};old.forEach(i=>its[i.id]=null);list.forEach(i=>its[uid()]=i);if(await saveWeek(w,its))toast(msg,()=>{const back={};Object.keys(its).forEach(k=>back[k]=null);old.forEach(i=>back[i.id]=strip(i));saveWeek(w,back)})}
+const A={
+ prev(){U.date=add(day(),-1);U.edit=null},next(){const n=add(day(),1);U.date=n>=today()?null:n;U.edit=null},
+ wprev(){U.week=add(wk(),-7)},wnext(){U.week=add(wk(),7)},
+ kind(b){kind(b.dataset.v)},range(b){U.range=+b.dataset.v;hover=null},
+ tick(b){const d=day(),id=b.dataset.id,on=S.days[d]?.items?.[id];if(on){saveDay(d,{items:{[id]:null}});return}const i=items(S.weeks[monday(d)]).find(x=>x.id===id);if(i){const{d:_,...r}=strip(i);saveDay(d,{items:{[id]:r}})}},
+ rm(b){const d=day(),id=b.dataset.id,o=S.days[d]?.items?.[id];if(!o)return;saveDay(d,{items:{[id]:null}});toast('Merkintä poistettu',()=>saveDay(d,{items:{[id]:{...o}}}))},
+ edit(b){const o=S.days[day()]?.items?.[b.dataset.id];if(!o)return;U.edit={d:day(),id:b.dataset.id};U.kind=o.k;$('fle').textContent='';if(o.k==='meal')fill(o);else{$('vt').value=o.n;$('vm').value=o.min}rForm();$('fl').scrollIntoView({block:'center'});$(o.k==='meal'?'mk':'vm').focus()},
+ noedit(){U.edit=null;$('fl').reset()},
+ async quick(b){const id=b.dataset.id,x=S.dishes[id];if(!x)return;if(U.trim){await del('lists/dishes/'+id);toast('Pikavalinta poistettu',()=>put('lists/dishes/'+id,{...x}));return}
+  const d=day(),i=uid();if(await saveDay(d,{items:{[i]:{k:'meal',n:x.n,kcal:x.kcal,p:x.p}}}))toast('Lisätty: '+x.n,()=>saveDay(d,{items:{[i]:null}}))},
+ dishes(){U.trim=!U.trim},dquick(b){const x=S.dishes[b.dataset.id];$('dn').value=x.n;$('dk').value=x.kcal;$('dp').value=x.p??''},
+ planadd(b){openPlan(null,+b.dataset.v)},planedit(b){openPlan(items(S.weeks[wk()]).find(i=>i.id===b.dataset.id))},dkind(b){U.plan.k=b.dataset.v;dkind()},
+ plandel(){const w=wk(),id=U.plan.id,o=S.weeks[w]?.items?.[id];$('dplan').close();saveWeek(w,{[id]:null});toast('Poistettu suunnitelmasta',()=>saveWeek(w,{[id]:{...o}}))},
+ copyweek(){const o=items(S.weeks[add(wk(),-7)]);if(!o.length)return toast('Edellisellä viikolla ei ole suunnitelmaa.');return fillWeek(o.map(strip),'Edellinen viikko kopioitu')},
+ suggest(b){const f=FOOD[b.dataset.v],pl=P(),sh=[.25,.3,.15,.3],r=diff('2024-01-01',wk())/7,out=[];
+  for(let d=0;d<7;d++)f.forEach((l,j)=>out.push({k:'meal',d,n:l[(d+r+j)%l.length],kcal:Math.round(pl.kcal*sh[j]/10)*10,p:Math.round(pl.protein*sh[j])}));
+  [[0,0,40],[1,2,30],[3,0,40],[4,2,30],[6,0,70]].forEach(([d,m,min])=>out.push({k:'move',d,n:MOVES[m][0],min,kcal:burn(MOVES[m][0],min)}));
+  return fillWeek(out,'Ehdotus lisätty. Kalorit on jaettu tavoitteestasi, joten sovita annokset niihin.')},
+ async claim(b){const id=b.dataset.id,g=S.goals[id];if(await save('lists/goals/'+id,{claimed:today()}))toast(g.reward?'Nauti palkinnosta: '+g.reward:'Välitavoite kuitattu',()=>save('lists/goals/'+id,{claimed:null}))},
+ goalnew(){openGoal()},goaledit(b){openGoal({id:b.dataset.id,...S.goals[b.dataset.id]})},
+ goaldel(){const id=U.goal,o=S.goals[id];$('dgoal').close();del('lists/goals/'+id);toast('Välitavoite poistettu',()=>put('lists/goals/'+id,{...o}))},
+ idea(b){$('gr').value=b.textContent},close(b){b.closest('dialog').close()},
+ async adj(b){const o={adj:S.profile.adj||0,adjOn:S.profile.adjOn||null};if(await save('profile',{adj:o.adj+ +b.dataset.v,adjOn:today()}))toast('Kaloritavoite muutettu',()=>save('profile',o))},
+ async walks(){const w=add(monday(today()),7),a=uid(),b=uid(),i=d=>({k:'move',d,n:MOVES[0][0],min:30,kcal:burn(MOVES[0][0],30)});if(await saveWeek(w,{[a]:i(2),[b]:i(5)}))toast('Ensi viikolle lisättiin kaksi 30 min kävelyä',()=>saveWeek(w,{[a]:null,[b]:null}))},
+ async copy(){const q=s=>/[;"\n]/.test(s)||/^[=+\-@]/.test(s)?'"'+String(s).replace(/^([=+\-@])/,"'$1").replace(/"/g,'""')+'"':s,L=['päivä;tyyppi;nimi;paino kg;kcal;proteiini g;min'];
+  Object.values(S.days).sort((a,b)=>a.date<b.date?-1:1).forEach(d=>{if(d.weight)L.push([d.date,'paino','',kg(d.weight),'','',''].join(';'));items(d).forEach(i=>L.push([d.date,i.k==='meal'?'ateria':'liikunta',q(i.n),'',i.kcal??'',i.p??'',i.min??''].join(';')))});
+  try{await navigator.clipboard.writeText(L.join('\n'));toast('Tiedot kopioitu. Liitä ne Exceliin.')}catch{toast('Selain esti kopioinnin.')}},
+ async backup(){const t=dump();if(!LOCAL){try{await navigator.clipboard.writeText(t);toast('Varmuuskopio kopioitu. Liitä se toisen laitteen Palauta varmuuskopio -kohtaan.')}catch{toast('Selain esti kopioinnin.')}return}
+  const f=new File([t],`askel-kerrallaan-${today()}.json`,{type:'application/json'});
+  try{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}lsSet('backup',today());toast('Varmuuskopio tallennettu')}catch(e){if(e?.name!=='AbortError')toast('Varmuuskopiota ei voitu tallentaa.')}},
+ restore(){$('fb').reset();$('fbe').textContent='';$('dback').showModal()},
+ async wipe(){if(!await ask('Poistetaanko kaikki tietosi?','Tavoite, punnitukset, ateriat, liikunta, suunnitelmat ja palkinnot poistetaan pysyvästi. Tätä ei voi kumota.','Poista kaikki'))return;
+  toast('Poistetaan…');let ok=true;try{ok=await wipeAll()}catch{ok=false}
+  if(ok){U.dirty=false;U.draftKey='';$('fp').reset();toast('Kaikki tietosi on poistettu')}else toast('Kaikkea ei voitu poistaa. Yritä uudelleen.')},
+ undo(){const u=undo;$('toast').hidden=true;undo=null;u?.()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;Promise.resolve(A[b.dataset.a]?.(b)).finally(render);render()});
+document.addEventListener('input',e=>{if(e.target.closest('#fp')){U.dirty=true;$('fpe').textContent=''}if(e.target.closest('#fp,#fl'))render()});
+$('gt').onchange=glabel;
+const on=(id,f)=>$(id).addEventListener('submit',e=>{e.preventDefault();f()});
+on('fw',async()=>{const v=num($('w').value),d=day(),old=S.days[d]?.weight||null;if(!$('w').value.trim()&&old){if(await saveDay(d,{weight:null}))toast('Punnitus poistettu',()=>saveDay(d,{weight:old}));return}
+ if(!v||v<35||v>350)return toast('Anna paino kiloina, esimerkiksi 82,4.');$('w').blur();if(await saveDay(d,{weight:v}))toast('Paino tallennettu',()=>saveDay(d,{weight:old}))});
+on('fl',async()=>{const o=U.kind==='meal'?meal('mn','mk','mp'):move('vt','vm');if(typeof o==='string'){$('fle').textContent=o;return}$('fle').textContent='';
+ const e=U.edit,d=e?.d||day(),id=e?.id||uid(),fav=!e&&U.kind==='meal'&&$('fav').checked;if(!await saveDay(d,{items:{[id]:o}}))return;
+ if(fav)put('lists/dishes/'+uid(),{n:o.n,kcal:o.kcal,p:o.p});U.edit=null;$('fl').reset();render();toast(e?'Muutos tallennettu':'Lisätty: '+o.n,e?null:()=>saveDay(d,{items:{[id]:null}}))});
+on('fd',async()=>{const o=U.plan.k==='meal'?meal('dn','dk','dp'):move('dt','dm'),ds=DOW.map((_,i)=>i).filter(i=>$('dw'+i).checked);if(typeof o==='string'||!ds.length){$('fde').textContent=typeof o==='string'?o:'Valitse vähintään yksi päivä.';return}
+ const its={};ds.forEach(d=>its[U.plan.id||uid()]={...o,d});$('dplan').close();if(await saveWeek(wk(),its))toast('Suunnitelma tallennettu')});
+on('fg',async()=>{const t=$('gt').value,v=num($('gv').value),p=S.profile;const e=!v?'Anna tavoite numerona.':t!=='w'&&(v%1||v>5000)?'Anna kokonaisluku.':t==='w'&&v>=p.start?`Tavoitteen pitää olla alle lähtöpainon ${kg(p.start)} kg.`:t==='w'&&v<p.goal?`Tavoite on alle tavoitepainosi ${kg(p.goal)} kg.`:'';if(e){$('fge').textContent=e;return}
+ const id=U.goal||uid(),old=S.goals[id],same=old&&old.type===t&&old.value===v;$('dgoal').close();if(await put('lists/goals/'+id,{type:t,value:v,reward:$('gr').value.trim(),claimed:same?old.claimed||null:null}))toast('Välitavoite tallennettu')});
+on('fb',async()=>{const fl=$('bf').files[0],t=fl?await fl.text():$('bt').value.trim();if(!t){$('fbe').textContent='Valitse tiedosto tai liitä varmuuskopio.';return}
+ const o=parse(t);if(!o){$('fbe').textContent='Tämä ei ole tämän sovelluksen varmuuskopio tai se on vioittunut. Nykyisiin tietoihin ei koskettu.';return}
+ $('dback').close();toast('Palautetaan…');let ok=true;try{if(S.profile)await wipeAll();const{profile,...rest}=o;for(const k in rest)ok=await put(k,rest[k])&&ok;ok=await put('profile',profile)&&ok}catch{ok=false}
+ U.dirty=false;if(ok){location.hash='tanaan';toast('Varmuuskopio palautettu')}else toast('Kaikkea ei voitu palauttaa. Yritä uudelleen samalla varmuuskopiolla.');render()});
+on('draft',async()=>{const l=U.draft.map((g,i)=>({...g,reward:$('dr'+i).value.trim(),claimed:null}));const r=await Promise.all(l.map(g=>put('lists/goals/'+uid(),g)));if(r.every(Boolean)){toast('Välitavoitteet tallennettu');location.hash='tanaan'}});
+on('fp',async()=>{const p=readP(),e=check(p,year());if(e){$('fpe').textContent=e;return}const first=!S.profile,t=today();
+ if(!await save('profile',first?{...p,date:t,adj:0,adjOn:null}:p))return;U.dirty=false;if(first){if(!S.days[t]?.weight)await saveDay(t,{weight:p.start});location.hash='palkinnot'}else toast('Tavoite tallennettu')});
+
+$('vt').innerHTML=$('dt').innerHTML=MOVES.map(m=>`<option>${m[0]}</option>`).join('');
+$('ideas').innerHTML=IDEAS.map(i=>`<button type="button" data-a="idea">${i}</button>`).join('');
+const ro=new ResizeObserver(()=>{scene();chart()});ro.observe($('scene'));ro.observe($('wchart'));
+addEventListener('hashchange',route);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+
+/* Keskeneräiset kentät säilyvät, kun sivusta tulee uusi versio */
+const FIELDS=()=>document.querySelectorAll('main input,main select');
+const boot=async st=>{
+ scene();if(st?.tab)U.tab=st.tab;if(st?.kind)U.kind=st.kind;route();
+ const late=setTimeout(()=>{$('load').textContent='Tietoihin ei saada vielä yhteyttä. Sivu yrittää koko ajan uudelleen.'},10000);
+ const fail=()=>{clearTimeout(late);$('load').hidden=false;$('load').textContent='Tietoja ei voi avata tai tallentaa tässä näkymässä. Avaa sivu kirjautuneena Claudeen.';if(LOCAL)$('load').textContent='Selain ei salli tallennusta. Avaa sivu tavallisessa ikkunassa, ei yksityisessä selaustilassa.'};
+ let user,id;try{if(LOCAL){db=localDb();id='me';navigator.storage?.persist?.()}else{[db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);id=await user?.id?.()}}catch{}
+ if(!db||!id)return fail();
+ base='data/users/'+id+'/';
+ db.doc(base+'profile').onSnapshot(s=>{if(!s.exists&&s.metadata.fromCache)return;clearTimeout(late);const f=!S.seen.profile;S.profile=s.exists?s.data():null;S.seen.profile=true;render();
+  if(f&&st?.vals)requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const[i,v]of st.vals){const e=$(i);if(!e)continue;if(e.type==='checkbox')e.checked=v;else e.value=v;if(e.closest('#fp'))U.dirty=true}render()}))},fail);
+ for(const[l,o]of[['days','date'],['weeks','date'],['dishes'],['goals']]){let q=db.collection(base+'lists/'+l);if(o)q=q.orderBy(o,'desc');
+  q.limit(o==='date'&&l==='days'?1000:200).onSnapshot(s=>{S[l]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache)S.seen[l]=true;render()},()=>toast('Yhteys tietoihin katkesi. Avaa sivu uudelleen.'))}};
+const touched=new Set;document.addEventListener('input',e=>{if(e.target.id)touched.add(e.target.id)},true);document.addEventListener('submit',e=>e.target.querySelectorAll('input,select').forEach(i=>touched.delete(i.id)));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({tab:U.tab,kind:U.kind,vals:[...FIELDS()].filter(e=>touched.has(e.id)).map(e=>[e.id,e.type==='checkbox'?e.checked:e.value])}));
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+if(/\.github\.io$|^localhost$/.test(location.hostname)&&LOCAL&&navigator.serviceWorker&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
