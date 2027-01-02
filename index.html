@@ -90,6 +90,11 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 dialog{border:0;border-radius:16px;padding:22px;background:var(--bg);color:var(--ink);width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
 dialog::backdrop{background:#07102399}
 dialog form{display:grid;gap:14px}
+html:not(.lok) .vl{display:none}
+.chat{display:grid;gap:14px;max-width:720px}.chat .me{justify-self:end;max-width:85%;background:var(--soft);border-radius:14px 14px 4px 14px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat .vm{display:grid;gap:12px;white-space:pre-wrap;overflow-wrap:anywhere}.prop{white-space:normal;display:grid;gap:10px}.prop dl{margin:0;display:grid;gap:10px}.prop dt{font-weight:600}.prop dd{margin:0}.prop s{color:var(--mut)}
+#fv{max-width:720px}#fv textarea{min-height:76px}a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.steps{margin:0;padding-inline-start:22px;display:grid;gap:12px}a{color:var(--blue)}nav a{color:#d6e3f2}
 textarea{font:400 16px/1.3 Figtree,system-ui,sans-serif;width:100%;min-height:92px;padding:9px 12px;border-radius:10px;border:1.5px solid light-dark(#cdbfb8,#445275);background:var(--bg);color:var(--ink)}
 .dows{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .dows label{justify-items:center;font-size:14px;gap:4px;padding:8px 0;border:1.5px solid var(--line);border-radius:9px;cursor:pointer}
@@ -124,7 +129,7 @@ nav svg{width:18px;height:18px}
 <div class="wrap"><div class="say" id="say"><h1>Painonpudotus askel kerrallaan</h1><p style="margin-top:12px">Suunnittele viikko, kirjaa päivä ja palkitse itsesi jokaisesta välitavoitteesta.</p></div></div></header>
 
 <main class="wrap">
-<p id="load" role="status">Haetaan tietojasi…</p>
+<p id="load" role="status">Haetaan tietojasi…</p><p id="uud" style="margin-top:16px" hidden><button class="pri" data-a="tilia">Kirjaudu Google-tilillä</button></p>
 
 <section id="v-tanaan" hidden>
 <div><div id="wins"></div>
@@ -136,6 +141,7 @@ nav svg{width:18px;height:18px}
 </div>
 <div class="stackg">
 <div id="sum" class="stackg"></div>
+<div class="vl"><a class="btn" href="#valmentaja">Kysy valmentajalta</a></div>
 <form id="fl" class="panel stackg" autocomplete="off">
 <h3 id="flh">Lisää merkintä</h3>
 <div class="seg" id="kind"><button type="button" data-a="kind" data-v="meal">Ateria</button><button type="button" data-a="kind" data-v="move">Liikunta</button></div>
@@ -152,12 +158,12 @@ nav svg{width:18px;height:18px}
 
 <section id="v-viikko" hidden>
 <div class="bar between"><button class="sq" data-a="wprev" aria-label="Edellinen viikko">‹</button><h2 id="weekname" aria-live="polite"></h2><button class="sq" data-a="wnext" aria-label="Seuraava viikko">›</button></div>
-<div class="bar"><button data-a="copyweek">Kopioi edellinen viikko</button><button data-a="suggest" data-v="seka">Ehdota viikkoa</button><button data-a="suggest" data-v="kasvis">Ehdota kasvisviikkoa</button></div>
+<div class="bar"><a class="btn vl" href="#valmentaja">Suunnittele valmentajan kanssa</a><button data-a="copyweek">Kopioi edellinen viikko</button><button data-a="suggest" data-v="seka">Ehdota viikkoa</button><button data-a="suggest" data-v="kasvis">Ehdota kasvisviikkoa</button></div>
 <p class="sm mut" id="weeksum"></p>
 <div id="week"></div></section>
 
 <section id="v-seuranta" hidden>
-<div class="panel stackg" id="review"></div>
+<div class="stackg"><div class="panel stackg" id="review"></div><div class="vl"><button data-a="vkysy" data-v="Katso viikkoani. Mitä kannattaa muuttaa?">Pyydä valmentajan katsaus</button></div></div>
 <div class="nums" id="stats"></div>
 <div class="stackg"><div class="bar between"><h2>Paino</h2><div class="seg" id="range"><button data-a="range" data-v="30">30 pv</button><button data-a="range" data-v="90">90 pv</button><button data-a="range" data-v="9999">Kaikki</button></div></div>
 <p class="cap" id="read" aria-live="off"></p>
@@ -166,6 +172,12 @@ nav svg{width:18px;height:18px}
 <div class="cols"><div class="stackg"><h2>Kalorit, 14 päivää</h2><p class="cap" id="kcap"></p><div id="kbars"></div></div>
 <div class="stackg"><h2>Suunnitelman toteutuminen</h2><p class="cap">Osuus viikon suunnitelluista aterioista ja treeneistä, jotka merkitsit tehdyiksi.</p><div id="abars"></div></div></div>
 </section>
+
+<section id="v-valmentaja" hidden><h2>Valmentaja</h2>
+<div id="vei" class="stackg" hidden><p>Tekoälyvalmentaja lukee kirjauksesi, kertoo mitä niistä näkyy ja ehdottaa muutoksia viikkosuunnitelmaan. Mitään ei muutu, ennen kuin hyväksyt ehdotuksen.</p><p class="mut">Valmentajalle lähetetään ikäsi, pituutesi, painosi, tavoitteesi ja palkintosi sekä kahden viikon ateriat ja liikunta. Ne kulkevat oman Cloudflare-palvelusi kautta Anthropicille, joka säilyttää ne 30 päivää. Viesteistä maksat Anthropicille käytön mukaan.</p><div><button class="pri" data-a="vaset">Ota valmentaja käyttöön</button></div></div>
+<div id="von" class="stackg" style="gap:22px" hidden><div id="vlog" class="chat" role="log" aria-live="polite" aria-label="Keskustelu"></div>
+<form id="fv" class="stackg"><div class="chips" id="vpika"></div><label for="vq">Viesti valmentajalle<textarea id="vq" maxlength="2000" rows="2"></textarea></label><p class="err" id="ve" role="alert"></p><div class="bar between"><button class="pri" id="vb">Lähetä</button><div class="bar"><button type="button" class="ghost" data-a="vtyhj" id="vty">Tyhjennä keskustelu</button><button type="button" class="ghost" data-a="vaset">Asetukset</button></div></div>
+<p class="sm mut">Valmentaja on tekoäly ja voi erehtyä. Terveyteen liittyvissä asioissa kysy terveydenhuollosta.</p></form></div></section>
 
 <section id="v-palkinnot" hidden>
 <div class="bar between"><h2>Välitavoitteet ja palkinnot</h2><button class="pri" data-a="goalnew">Uusi välitavoite</button></div>
@@ -186,6 +198,8 @@ nav svg{width:18px;height:18px}
 <div class="stackg"><div class="panel stackg" id="calc"></div>
 <p class="sm mut">Luvut ovat yleisiä arvioita eivätkä korvaa terveydenhuollon ohjausta. Keskustele ammattilaisen kanssa ennen aloittamista, jos olet raskaana, imetät, sinulla on pitkäaikaissairaus tai lääkitys, tai jos taustallasi on syömishäiriö.</p>
 <div class="bar" id="first"><button data-a="restore">Minulla on varmuuskopio</button></div>
+<div id="tl" class="stackg" hidden><h3>Oma tili</h3><p class="sm mut" id="tlt"></p><div class="bar" id="tlb"></div></div>
+<div id="gar" class="stackg" hidden><h3>Garmin-kello</h3><p class="sm mut" id="gst"></p><div class="bar" id="gbt"></div></div>
 <div id="own" class="stackg" hidden><h3>Omat tiedot</h3><p class="sm mut" id="where"></p><div class="bar"><button data-a="backup" id="bb"></button><button data-a="restore">Palauta varmuuskopio</button><button data-a="copy">Kopioi tiedot (CSV)</button><button data-a="wipe">Poista kaikki tietoni</button></div></div></div></div></section>
 </main>
 
@@ -204,6 +218,21 @@ nav svg{width:18px;height:18px}
 
 <dialog id="dback" aria-labelledby="dbh"><form id="fb" autocomplete="off"><h2 id="dbh">Palauta varmuuskopio</h2><p>Varmuuskopio korvaa tässä sovelluksessa nyt olevat tiedot.</p><label for="bf">Valitse tiedosto<input type="file" id="bf" accept=".json,application/json,text/plain"></label><label for="bt">Tai liitä kopioitu varmuuskopio<textarea id="bt" spellcheck="false"></textarea></label><p class="err" id="fbe" role="alert"></p><div class="bar"><button class="pri">Palauta</button><button type="button" class="ghost" data-a="close">Peru</button></div></form></dialog>
 
+<dialog id="dgar" aria-labelledby="dgarh"><form id="fgar" autocomplete="off"><h2 id="dgarh">Yhdistä Garmin</h2><p>Voit tehdä kaiken tällä laitteella. Aikaa menee noin viisi minuuttia.</p><ol class="steps">
+<li>Luo avain <a href="https://connect.garmin.com/app/settings/personalApiToken" target="_blank" rel="noopener">Garmin Connectin sivulla</a>: <b>Create Key</b>, voimassa yhden vuoden. Avain näkyy vain kerran.</li>
+<li>Avaa <a id="gl1" target="_blank" rel="noopener">GitHubin salaisuudet</a> ja lisää <b>GARMIN_AVAIN</b>, jonka sisältö on Garminin avain.</li>
+<li>Lisää samaan paikkaan <b>TREENI_SALASANA</b>, jonka sisältö on tämä salasana:<label for="gpw" style="margin-top:8px"><span class="sr">Salasana</span><input id="gpw" spellcheck="false" autocapitalize="off"></label><button type="button" data-a="gcopy" id="gcb" style="margin-top:8px">Kopioi salasana</button></li>
+<li>Avaa <a id="gl2" target="_blank" rel="noopener">haun sivu</a> ja valitse <b>Run workflow</b>. Haku kestää noin minuutin.</li>
+<li>Paina täällä <b>Yhdistä</b>.</li></ol><p class="sm mut">Älä kirjoita Garminin avainta tähän sovellukseen. Jos salasana on jo GitHubissa, kirjoita sama salasana kenttään.</p><p class="err" id="ge" role="alert"></p><div class="bar"><button class="pri">Yhdistä</button><button type="button" class="ghost" data-a="close">Peru</button></div></form></dialog>
+
+<dialog id="dval" aria-labelledby="dvalh"><form id="fva" autocomplete="off"><h2 id="dvalh">Ota valmentaja käyttöön</h2><ol class="steps">
+<li>Avaa <a href="https://platform.claude.com/" target="_blank" rel="noopener">Claude Console</a> ja kirjaudu <b>omalla sähköpostillasi, älä työtilillä</b>. Tarkista tili, ennen kuin jatkat. Jos työtili aukeaa itsestään, käytä yksityistä ikkunaa.</li>
+<li>Lisää saldoa ja aseta kulutukselle kuukausikatto. Luo sitten API-avain. Se näkyy vain kerran.</li>
+<li>Avaa <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare</a> ja sieltä palvelu <b>askel-valmentaja</b>. Lisää asetuksiin salaisuus <b>ANTHROPIC_AVAIN</b>, jonka sisältö on API-avain.</li>
+<li>Lisää samaan paikkaan salaisuus <b>VALMENTAJA_KOODI</b>, jonka sisältö on tämä koodi:<label for="vko" style="margin-top:8px"><span class="sr">Koodi</span><input id="vko" spellcheck="false" autocapitalize="off"></label><button type="button" data-a="vkop" id="vkob" style="margin-top:8px">Kopioi koodi</button></li>
+<li>Paina täällä <b>Yhdistä</b>. Yhteyden kokeilu ei maksa mitään.</li></ol><p class="sm mut">Älä kirjoita API-avainta tähän sovellukseen.</p><p class="err" id="vae" role="alert"></p><div class="bar"><button class="pri" id="vab">Yhdistä</button><button type="button" id="vpo" data-a="vpois">Poista käytöstä</button><button type="button" class="ghost" data-a="close">Peru</button></div></form></dialog>
+
+<dialog id="dtili" aria-labelledby="dtih"><form id="ftili"><h2 id="dtih">Tallenna tiedot omalle tilille</h2><p>Tavoite, punnitukset, ateriat, liikunta, suunnitelmat ja palkinnot tallentuvat Googlen Firebase-palveluun. Näet ne jokaisessa laitteessa, jossa kirjaudut samalla tilillä.</p><p><b>Valitse oma Google-tilisi, älä työtiliä.</b> Ensimmäisenä kirjautunut tili ottaa sovelluksen käyttöönsä. Muilla tileillä ei pääse tietoihin.</p><p class="sm mut">Garminin salasana, valmentajan koodi ja keskustelut jäävät vain tähän laitteeseen.</p><p class="err" id="tie" role="alert"></p><div class="bar"><button class="pri" id="tib">Jatka Googleen</button><button type="button" class="ghost" id="tip" data-a="close">Peru</button></div></form></dialog>
 <dialog id="dask" aria-labelledby="dat"><form method="dialog"><h2 id="dat"></h2><p id="dap"></p><div class="bar"><button class="pri" value="yes" id="day"></button><button class="ghost" value="no">Peru</button></div></form></dialog>
 <div id="toast" role="status" hidden><span id="tt"></span><button data-a="undo" id="tu">Kumoa</button></div>
 
@@ -214,7 +243,7 @@ const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMon
 dt=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)},add=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)},
 diff=(a,b)=>Math.round((dt(b)-dt(a))/864e5),dow=s=>(dt(s).getDay()+6)%7,monday=s=>add(s,-dow(s));
 const num=s=>{const t=String(s??'').replace(/\s/g,'').replace(',','.');return /^\d+(\.\d+)?$/.test(t)?+t:null};
-const items=o=>Object.entries(o?.items||{}).filter(e=>e[1]).map(([id,v])=>({id,...v}));
+const items=o=>Object.entries(o?.items||{}).filter(e=>e[1]&&!e[1].o).map(([id,v])=>({id,...v}));
 const FLOOR={m:1500,f:1200,x:1350},SEX={m:5,f:-161,x:-78};
 function check(p,year){
  if([p.birth,p.height,p.start,p.goal].some(v=>v==null))return'Täytä kaikki kentät numeroina.';
@@ -254,18 +283,61 @@ function review(p,days,today,pl){
  if(rate>=pl.pace-.2)return{s:'ok',...r};
  if(last.length>=4&&eat>pl.kcal+100)return{s:'over',...r};
  return{s:'slow',canCut:pl.kcal-100>=pl.floor,...r}}
-return{iso,dt,add,diff,dow,monday,num,items,check,plan,weights,avg,trend,moves,logged,status,propose,review}})();
+/* Garminin lajit sovelluksen lajeiksi. null = ei ole treeni */
+const LAJIT=[[/motor|racing|driving|flying|atv|snowmobil|breath|meditat|boating/,null],[/multi_?sport|transition/,'Muu liikunta'],[/run|treadmill/,'Juoksu'],[/hik|mountaineer|rucking/,'Vaellus'],[/walk/,'Kävely'],[/cycl|bik|ride|bmx/,'Pyöräily'],[/swim/,'Uinti'],[/resort|snowboard|downhill/,'Laskettelu'],[/ski/,'Hiihto'],[/strength|weight/,'Kuntosali'],[/yoga|pilates|stretch|mobility/,'Jooga tai venyttely'],[/hiit|cardio|aerobic|dance|boxing/,'Ryhmäliikunta']];
+const laji=k=>{const m=LAJIT.find(l=>l[0].test(k));return m?m[1]:'Muu liikunta'};
+const ryhma=n=>/kävely|vaellus/i.test(n)?'kävely':/lihaskunto|kuntosali/i.test(n)?'voima':n;
+/* Palauttaa päivittäin lisättävät merkinnät. Sama treeni tulee vain kerran, vaikka se olisi jo kirjattu käsin. */
+function garmin(acts,days,weeks,from){const out={},tuodut=new Set(Object.values(days).flatMap(d=>Object.values(d.items||{})).map(v=>v&&v.g).filter(Boolean));let n=0;
+ for(const a of[...acts].sort((x,y)=>x.pv<y.pv?-1:x.pv>y.pv?1:0)){const nimi=laji(a.laji);if(!nimi||a.min<5||a.pv<from||tuodut.has(a.id))continue;tuodut.add(a.id);
+  const nyt={...(days[a.pv]?.items||{}),...(out[a.pv]||{})},sama=x=>x.k==='move'&&ryhma(x.n)===ryhma(nimi),suun=items(weeks[monday(a.pv)]).filter(i=>i.d===dow(a.pv)&&sama(i)),sid=new Set(suun.map(i=>i.id));
+  const kasin=Object.entries(nyt).find(([id,v])=>v&&!v.o&&!v.g&&sama(v)&&(sid.has(id)||Math.abs(v.min-a.min)<=Math.max(10,a.min*.3)));
+  const id=kasin?.[0]||suun.find(i=>!nyt[i.id])?.id||'g'+a.id;
+  (out[a.pv]||={})[id]={k:'move',n:nimi,min:a.min,kcal:a.kcal,g:a.id};n++}
+ return{out,n}}
+/* Tilille siirto: palauttaa vain lisättävät kentät. Tilin omat tiedot jäävät aina voimaan. */
+function yhdista(oma,pilvi){const out={},tavoitteita=Object.keys(pilvi).some(k=>k.startsWith('lists/goals/')),ruoat=new Set(Object.keys(pilvi).filter(k=>k.startsWith('lists/dishes/')).map(k=>pilvi[k].n));
+ for(const[k,v]of Object.entries(oma)){const p=pilvi[k];
+  if(k.startsWith('lists/goals/')){if(!tavoitteita)out[k]=v}
+  else if(k.startsWith('lists/dishes/')){if(!p&&!ruoat.has(v.n))out[k]=v}
+  else if(!p)out[k]=v;
+  else if(k.startsWith('lists/days/')){const g=new Set(Object.values(p.items||{}).map(i=>i.g).filter(Boolean)),u=Object.entries(v.items||{}).filter(([id,i])=>!p.items?.[id]&&!(i.g&&g.has(i.g))),paino=!p.weight&&v.weight;
+   if(u.length||paino)out[k]={...(paino&&{weight:v.weight}),...(u.length&&{items:Object.fromEntries(u)})}}}
+ return out}
+/* Valmentajalle lähtevä kooste: vain se, mitä neuvominen vaatii */
+const r1=n=>Math.round(n*10)/10,VIIKONPAIVAT=['maanantai','tiistai','keskiviikko','torstai','perjantai','lauantai','sunnuntai'];
+function kooste(S,t,year,lajit){const p=S.profile,ws=weights(S.days),tr=trend(ws),c=tr.length?tr[tr.length-1].avg:p.start,pl=plan(p,c,year),w0=monday(t);
+ const ruoka=l=>l.filter(i=>i.k==='meal'),liike=l=>l.filter(i=>i.k==='move'),sum=(l,f)=>l.reduce((a,i)=>a+(i[f]||0),0);
+ return{tanaan:t,viikonpaiva:VIIKONPAIVAT[dow(t)],suunnittelu_paattyy:add(w0,13),ika:year-p.birth,pituus_cm:p.height,lahtopaino_kg:p.start,aloituspaiva:p.date,paino_nyt_kg:r1(c),tavoitepaino_kg:p.goal,tavoitetahti_kg_viikossa:r1(pl.pace*10)/10,
+  kaloritavoite:pl.kcal,kalorien_alaraja:pl.floor,proteiinitavoite_g:pl.protein,
+  viikkokeskipainot:[...Array(8)].map((_,i)=>{const d=add(t,-7*(7-i)),a=avg(ws,d);return a&&{viikko_paattyi:d,kg:r1(a.v),punnituksia:a.n}}).filter(Boolean),
+  kirjaukset:[...Array(14)].map((_,i)=>add(t,i-13)).map(d=>[d,S.days[d],items(S.days[d])]).filter(x=>x[2].length||x[1]?.weight).map(([d,D,l])=>({pv:d,...(D.weight&&{paino_kg:D.weight}),...(ruoka(l).length&&{kcal:sum(ruoka(l),'kcal'),proteiini_g:Math.round(sum(ruoka(l),'p')),ateriat:ruoka(l).map(i=>i.n)}),...(liike(l).length&&{liikunta:liike(l).map(i=>({nimi:i.n,min:i.min,kcal:i.kcal}))})})),
+  suunnitelma:[0,7].flatMap(k=>{const w=add(w0,k);return items(S.weeks[w]).map(i=>({...i,pv:add(w,i.d)}))}).filter(i=>i.pv>=t).sort((a,b)=>a.pv<b.pv?-1:a.pv>b.pv?1:0).map(i=>({id:i.id,pv:i.pv,viikonpaiva:VIIKONPAIVAT[i.d],tyyppi:i.k==='meal'?'ateria':'treeni',nimi:i.n,...(i.kcal!=null&&{kcal:i.kcal}),...(i.p!=null&&{proteiini:i.p}),...(i.min&&{min:i.min}),tehty:items(S.days[i.pv]).some(x=>x.id===i.id)})),
+  valitavoitteet:Object.values(S.goals).map(g=>{const s=status(g,p,S.days);return{tavoite:g.type==='w'?r1(g.value)+' kg':g.type==='m'?g.value+' treeniä':g.value+' kirjauspäivää',palkinto:g.reward||null,...(s.hit?{saavutettu:s.hit}:{jaljella:r1(s.left)})}}),
+  liikuntalajit:lajit}}
+/* Valmentajan ehdotus muuttaa vain tämän ja ensi viikon suunnitelmaa, ja sovellus tarkistaa jokaisen rivin itse */
+function ehdotus(e,S,t,alaraja,lajit,kulutus){const loppu=add(monday(t),13),K=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b?Math.round(v):null,poista=[],lisaa=[];
+ if(!e||!Array.isArray(e.poista)||!Array.isArray(e.lisaa))return null;
+ for(const id of new Set(e.poista))for(const w of[monday(t),add(monday(t),7)]){const i=items(S.weeks[w]).find(x=>x.id===id);if(i&&add(w,i.d)>=t&&!items(S.days[add(w,i.d)]).some(x=>x.id===id))poista.push({w,pv:add(w,i.d),i})}
+ for(const x of e.lisaa.slice(0,70)){const pv=/^\d{4}-\d\d-\d\d$/.test(x?.pv)?x.pv:'',n=String(x?.nimi??'').trim().slice(0,80);if(!pv||iso(dt(pv))!==pv||pv<t||pv>loppu||!n)continue;
+  const o={d:dow(pv)};if(x.tyyppi==='ateria'){const kcal=K(x.kcal,0,2500);if(kcal===null)continue;Object.assign(o,{k:'meal',n,kcal,p:K(x.proteiini,0,250)})}
+  else if(x.tyyppi==='treeni'){const min=K(x.min,5,300);if(min===null)continue;const nimi=lajit.find(l=>l.toLowerCase()===n.toLowerCase())||'Muu liikunta';Object.assign(o,{k:'move',n:nimi,min,kcal:kulutus(nimi,min)})}else continue;
+  lisaa.push({w:monday(pv),pv,i:o})}
+ if(!poista.length&&!lisaa.length)return null;
+ const pois=new Set(poista.map(x=>x.i.id)),vajaa=[...new Set(lisaa.filter(x=>x.i.k==='meal').map(x=>x.pv))].sort().filter(pv=>{const l=[...items(S.weeks[monday(pv)]).filter(i=>i.d===dow(pv)&&!pois.has(i.id)),...lisaa.filter(x=>x.pv===pv).map(x=>x.i)].filter(i=>i.k==='meal');return l.length>2&&l.reduce((a,i)=>a+(i.kcal||0),0)<alaraja});
+ return{poista,lisaa,vajaa}}
+return{yhdista,kooste,ehdotus,garmin,laji,iso,dt,add,diff,dow,monday,num,items,check,plan,weights,avg,trend,moves,logged,status,propose,review}})();
 if(typeof module!=='undefined')module.exports=Calc;
 </script>
 <script>
 {
-const{iso,dt,add,diff,dow,monday,num,items,check,plan,weights,avg,trend,moves,logged,status,propose,review}=Calc;
+const{yhdista,kooste,ehdotus,garmin,iso,dt,add,diff,dow,monday,num,items,check,plan,weights,avg,trend,moves,logged,status,propose,review}=Calc;
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const F1=new Intl.NumberFormat('fi-FI',{maximumFractionDigits:1}),F2=new Intl.NumberFormat('fi-FI',{maximumFractionDigits:2}),F0=new Intl.NumberFormat('fi-FI',{maximumFractionDigits:0});
 const kg=n=>F1.format(n),n0=n=>F0.format(n),today=()=>iso(new Date()),year=()=>new Date().getFullYear();
 const DOW=['ma','ti','ke','to','pe','la','su'],DAY=['Maanantai','Tiistai','Keskiviikko','Torstai','Perjantai','Lauantai','Sunnuntai'];
 const dm=s=>{const d=dt(s);return`${d.getDate()}.${d.getMonth()+1}.`},dmy=s=>dm(s)+dt(s).getFullYear();
-const MOVES=[['Reipas kävely',4.3],['Kävely',3.3],['Lihaskunto kotona',3.8],['Kuntosali',5],['Juoksu',8.3],['Pyöräily',6.8],['Hiihto',7],['Uinti',5.8],['Ryhmäliikunta',6],['Jooga tai venyttely',2.5],['Pihatyöt',4],['Muu liikunta',4]];
+const MOVES=[['Reipas kävely',4.3],['Kävely',3.3],['Lihaskunto kotona',3.8],['Kuntosali',5],['Juoksu',8.3],['Pyöräily',6.8],['Hiihto',7],['Uinti',5.8],['Ryhmäliikunta',6],['Jooga tai venyttely',2.5],['Pihatyöt',4],['Muu liikunta',4],['Vaellus',6],['Laskettelu',5.3]];
 const IDEAS=['Hieronta','Uudet lenkkarit','Konsertti tai leffa','Rauhallinen saunailta','Uusi kirja tai peli','Päiväretki','Uusi vaate','Yö mökillä'];
 const FOOD={seka:[['Kaurapuuro, marjat ja raejuusto','Ruisleipä, kananmunat ja kasvikset','Rahka, marjat ja mysli'],['Kanasalaatti ja ruisleipä','Lohikeitto ja ruisleipä','Jauhelihakastike, perunat ja salaatti'],['Hedelmä ja pähkinöitä','Maitorahka ja marjat','Ruisleipä ja juusto'],['Uunilohi, juurekset ja salaatti','Broileriwok ja riisi','Linssikeitto ja ruisleipä','Kalapuikot, perunat ja kasvikset']],
 kasvis:[['Kaurapuuro, marjat ja raejuusto','Ruisleipä, kananmunat ja kasvikset','Soijajogurtti, marjat ja mysli'],['Halloumisalaatti ja ruisleipä','Hernekeitto ja ruisleipä','Härkäpapukastike, perunat ja salaatti'],['Hedelmä ja pähkinöitä','Maitorahka ja marjat','Ruisleipä ja hummus'],['Tofuwok ja riisi','Linssikeitto ja ruisleipä','Uunijuurekset, fetaa ja salaatti','Papuchili ja riisi']]};
@@ -290,11 +362,41 @@ function localDb(){
  const doc=p=>({set:async d=>commit(n=>{n[p]=merge({},d)}),update:async d=>commit(n=>{if(!n[p])throw{code:'invalid_argument'};n[p]=merge(n[p],d)}),delete:async()=>commit(n=>{delete n[p]}),onSnapshot:sub(()=>snap(tail(p),m[p]))});
  const col=(p,o,max=1e9)=>{const run=()=>{let d=Object.keys(m).filter(k=>k.startsWith(p+'/')&&!k.slice(p.length+1).includes('/')).map(k=>snap(tail(k),m[k]));if(o)d.sort((a,b)=>a.data()[o]<b.data()[o]?1:-1);d=d.slice(0,max);return{docs:d,metadata:{fromCache:false}}};return{orderBy:f=>col(p,f,max),limit:k=>col(p,o,k),get:async()=>run(),onSnapshot:sub(run)}};
  return{doc,collection:p=>col(p)}}
+/* Tili: kun käyttäjä on kirjautunut, tiedot ovat Firebasessa. Muuten ne pysyvät tässä laitteessa. */
+const GH=/\.github\.io$/.test(location.hostname),FBC=GH?{apiKey:'AIzaSyAafYifjLFncThZsf5l9S9FiBYi6Zoa91s',authDomain:'askel-kerrallaan.firebaseapp.com',projectId:'askel-kerrallaan',appId:'1:982965801781:web:d914971659e4f1ad4e327c'}:{apiKey:'demo',authDomain:location.host,projectId:'demo-askel'},TILI=LOCAL&&!!FBC&&location.protocol!=='file:',LISTAT=['days','weeks','dishes','goals'],lsPois=(...l)=>l.forEach(k=>localStorage.removeItem(LK+k));
+let fire=null,fireL=null,tili=null;const odota=ms=>new Promise(r=>setTimeout(r,ms)),enint=(p,ms)=>Promise.race([p,odota(ms).then(()=>{throw{code:'unavailable'}})]);
+function lataaFb(){return fireL||=(async()=>{const[a,A,F]=await Promise.all(['app','auth','firestore'].map(n=>import('https://www.gstatic.com/firebasejs/13.5.1/firebase-'+n+'.js'))),app=a.initializeApp(FBC),auth=A.getAuth(app);auth.languageCode='fi';
+ const d=F.initializeFirestore(app,{ignoreUndefinedProperties:true,localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});
+ if(!GH){A.connectAuthEmulator(auth,'http://127.0.0.1:9299',{disableWarnings:true});F.connectFirestoreEmulator(d,'127.0.0.1',8280)}
+ return fire={A,F,auth,d,tila:{}}})().catch(e=>{fireL=null;throw e})}
+const tuore=(...l)=>l.every(x=>fire.tila[x]&&!fire.tila[x].c);
+/* Sama rajapinta kuin localDb. Merkintä näkyy heti ja siirtyy tilille, kun verkko on käytössä. */
+function fireDb(){const{F,d,tila}=fire;
+ const vie=p=>{p.catch(e=>toast(e?.code==='resource-exhausted'?'Tilin päiväraja on täynnä. Yritä huomenna uudelleen.':'Tallennus tilille ei onnistunut. Kirjaudu uudelleen Tavoite-osiossa.'))};
+ const osa=o=>{const r={};for(const k in o){const v=o[k];if(v===null)r[k]=F.deleteField();else if(typeof v==='object'){const x=osa(v);if(Object.keys(x).length)r[k]=x}else r[k]=v}return r};
+ const koko=o=>Object.fromEntries(Object.entries(o).filter(x=>x[1]!==null).map(([k,v])=>[k,v&&typeof v==='object'?koko(v):v]));
+ const meta=(p,s,on=true)=>{const c=s.metadata.fromCache;tila[p.split('/').pop()]={c,p:s.metadata.hasPendingWrites};if(!c&&tuore('profile',...LISTAT))lsSet('tili-ladattu','1');return{fromCache:c&&!(on&&lsGet('tili-ladattu'))}};
+ const snap=s=>({id:s.id,exists:s.exists(),data:()=>s.data()}),M={includeMetadataChanges:true};
+ const doc=p=>{const r=F.doc(d,p);return{set:async o=>vie(F.setDoc(r,koko(o))),update:async o=>vie(F.setDoc(r,osa(o),{merge:true})),delete:async()=>vie(F.deleteDoc(r)),onSnapshot:(f,v)=>F.onSnapshot(r,M,s=>f({...snap(s),metadata:meta(p,s,s.exists())}),v)}};
+ const col=(p,...q)=>{const r=F.query(F.collection(d,p),...q);return{orderBy:(k,s)=>col(p,...q,F.orderBy(k,s)),limit:n=>col(p,...q,F.limit(n)),get:async()=>({docs:(await F.getDocs(r)).docs.map(snap)}),onSnapshot:(f,v)=>F.onSnapshot(r,M,s=>f({docs:s.docs.map(snap),metadata:meta(p,s)}),v)}};
+ return{doc,collection:p=>col(p)}}
+/* Siirtää laitteen tiedot tilille. Laitteen kopio poistetaan vasta, kun palvelimelta on tarkistettu, että kaikki tuli perille. */
+async function kytke(u){const{F,d}=fire,o=F.doc(d,'data/omistaja'),J='data/users/'+u.uid+'/',M='data/users/me/';
+ if(!(await enint(F.getDocFromServer(o),20000)).exists())await enint(F.setDoc(o,{uid:u.uid}),20000);
+ const lue=async()=>{const r={},p=await F.getDocFromServer(F.doc(d,J+'profile'));if(p.exists())r.profile=p.data();await Promise.all(LISTAT.map(async l=>(await F.getDocsFromServer(F.collection(d,J+'lists/'+l))).forEach(x=>{r['lists/'+l+'/'+x.id]=x.data()})));return r};
+ const oma=Object.fromEntries(Object.entries(JSON.parse(lsGet('data')||'{}')).filter(([k])=>k.startsWith(M)).map(([k,v])=>[k.slice(M.length),v])),pilvi=await enint(lue(),30000),w=Object.entries(yhdista(oma,pilvi));
+ if(oma.profile&&pilvi.profile&&!await ask('Tililläsi on jo tietoja','Tilin tavoite, palkinnot ja viikkosuunnitelmat jäävät voimaan. Tältä laitteelta lisätään punnitukset, ateriat ja liikunta, jotka tililtä puuttuvat.','Yhdistä'))return false;
+ for(let i=0;i<w.length;i+=400){const b=F.writeBatch(d);for(const[k,v]of w.slice(i,i+400))b.set(F.doc(d,J+k),v,{merge:true});await enint(b.commit(),30000)}
+ if(w.length){const n=await enint(lue(),30000);if(w.some(([k])=>!n[k]))throw{code:'unavailable'}}
+ lsSet('tili',u.uid);lsPois('tili-ladattu','data');location.reload();return true}
+function rTili(){$('tl').hidden=!TILI;if(!TILI)return;const jono=tili!==null&&Object.values(fire.tila).some(x=>x.p);
+ $('tlt').textContent=tili!==null?`Tiedot tallentuvat Google-tilillesi${tili?' '+tili:''}. `+(jono?'Osa merkinnöistä siirtyy tilille, kun verkko on käytössä.':'Kaikki merkinnät ovat tilillä.'):S.profile?'Tiedot ovat nyt vain tässä laitteessa. Kun kirjaudut Google-tilillä, ne säilyvät puhelimen vaihtuessa ja näet ne myös muilla laitteillasi.':'Oletko jo käyttänyt sovellusta toisella laitteella? Kirjaudu samalla Google-tilillä, niin tietosi tulevat tähän.';
+ html($('tlb'),tili!==null?'<button data-a="tulos">Kirjaudu ulos</button>':'<button data-a="tilia">Kirjaudu Google-tilillä</button>')}
 /* Varmuuskopio: tuodusta tiedostosta otetaan vain tunnetut kentät */
 function dump(){const o={};if(S.profile)o.profile=S.profile;for(const l of['days','weeks','dishes','goals'])for(const[k,v]of Object.entries(S[l]))o[`lists/${l}/${k}`]=v;return JSON.stringify({app:'askel-kerrallaan',v:1,date:today(),docs:o})}
 function parse(t){let j;try{j=JSON.parse(t)}catch{return null}if(j?.app!=='askel-kerrallaan'||!j.docs||typeof j.docs!=='object')return null;
  const N=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b?v:null,T=v=>typeof v==='string'?v.slice(0,80):'',D=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v:null,ID=/^[\w-]{1,60}$/;
- const it=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>ID.test(k)&&v&&(v.k==='meal'||v.k==='move')).map(([k,v])=>{const x={k:v.k,n:T(v.n)};for(const[f,b]of[['kcal',9000],['p',1000],['min',1000],['d',6]]){const n=N(v[f],0,b);if(n!==null)x[f]=n}return[k,x]}));
+ const it=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>ID.test(k)&&v&&(v.k==='meal'||v.k==='move')).map(([k,v])=>{const x={k:v.k,n:T(v.n)};for(const[f,b]of[['kcal',9000],['p',1000],['min',1000],['d',6]]){const n=N(v[f],0,b);if(n!==null)x[f]=n}if(/^\d{1,20}$/.test(v.g))x.g=v.g;if(v.o)x.o=1;return[k,x]}));
  const p=j.docs.profile;if(!p||!D(p.date))return null;
  const q={sex:['f','m','x'].includes(p.sex)?p.sex:'x',birth:N(p.birth,1900,2100),height:N(p.height,100,250),start:N(p.start,30,400),goal:N(p.goal,30,400),pace:N(p.pace,.1,1)??.5,act:N(p.act,1,2)??1.375,date:p.date,adj:N(p.adj,-1000,1000)??0,adjOn:D(p.adjOn)};if(check(q,year()))return null;
  const out={profile:q};for(const[k,v]of Object.entries(j.docs)){const m=/^lists\/(days|weeks|dishes|goals)\/([\w-]{1,60})$/.exec(k);if(!m||!v||typeof v!=='object')continue;
@@ -302,6 +404,45 @@ function parse(t){let j;try{j=JSON.parse(t)}catch{return null}if(j?.app!=='askel
   else if(m[1]==='dishes')out[k]={n:T(v.n),kcal:N(v.kcal,0,9000)??0,p:N(v.p,0,1000)};
   else if(['w','m','d'].includes(v.type)&&N(v.value,1,5000))out[k]={type:v.type,value:v.value,reward:T(v.reward),claimed:D(v.claimed)}}
  return out}
+/* Garmin: GitHub hakee treenit ja salaa ne, tämä laite avaa ne salasanalla */
+const REPO=/\.github\.io$/.test(location.hostname)?location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]:'',GURL=REPO?`https://raw.githubusercontent.com/${REPO}/treenit/treenit.json`:'treenit.json';
+const GT=()=>{try{return JSON.parse(lsGet('garmin-tila'))||{}}catch{return{}}},bin=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));let gBusy=false,gAika=0;
+async function avaa(j,pw){const e=new TextEncoder,k=await crypto.subtle.importKey('raw',e.encode(pw),'PBKDF2',false,['deriveKey']),a=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bin(j.s),iterations:Math.min(2e6,j.n|0)},k,{name:'AES-GCM',length:256},false,['decrypt']);
+ const l=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bin(j.iv)},a,bin(j.d))));
+ return l.filter(x=>/^\d{1,20}$/.test(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.pv)&&x.min>0&&x.min<=1440).map(x=>({id:x.id,pv:x.pv,laji:String(x.laji),min:+x.min,kcal:Math.min(9000,Math.max(0,+x.kcal||0))}))}
+async function tuo(itse){const pw=LOCAL&&lsGet('garmin');if(!pw||gBusy||!S.profile||!S.seen.days||!S.seen.weeks||(!itse&&Date.now()-gAika<6e5))return;if(tili!==null&&!tuore('profile','days','weeks')){if(itse)toast('Treenejä ei voitu hakea. Tarkista verkkoyhteys.');return}gBusy=true;gAika=Date.now();let t=GT(),n=0,j;
+ try{const v=await fetch(GURL,{cache:'no-store'});if(v.status===404)t={...t,e:'puuttuu'};else if(!v.ok)throw 0;else j=await v.json()}catch{if(itse)toast('Treenejä ei voitu hakea. Tarkista verkkoyhteys.')}
+ if(j){let l=null;try{l=await avaa(j,pw)}catch{t={...t,e:'salasana'}}
+  if(l){const g=garmin(l,S.days,S.weeks,S.profile.date);let ok=true;for(const d in g.out)ok=await saveDay(d,{items:g.out[d]})&&ok;if(ok){n=g.n;t={haettu:j.haettu}}}}
+ try{lsSet('garmin-tila',JSON.stringify(t))}catch{}gBusy=false;render();
+ if(n)toast(n===1?'Garminista tuotiin 1 treeni':`Garminista tuotiin ${n} treeniä`);else if(itse&&j&&!t.e)toast('Ei uusia treenejä');return t}
+function rGarmin(){$('gar').hidden=!LOCAL||!S.profile;if(!LOCAL)return;const on=lsGet('garmin'),t=GT(),h=t.haettu&&new Date(t.haettu),vanha=h&&Date.now()-h>864e5,klo=h&&`${dm(iso(h))} klo ${h.getHours()}.${String(h.getMinutes()).padStart(2,'0')}`;
+ const m=!on?['Kelloon tallennetut treenit voivat tulla sovellukseen itsestään.']:t.e==='salasana'?['Salasana ei avaa treenejä. Tarkista, että GitHubin TREENI_SALASANA on sama kuin täällä, ja käynnistä haku uudelleen.',1]:t.e==='puuttuu'?['GitHubista ei löydy vielä haettuja treenejä. Tarkista, että molemmat salaisuudet on lisätty ja haku on käynnistetty.',1]:!h?['Yhdistetty. Ensimmäistä hakua odotetaan.']:vanha?[`Treenejä ei ole haettu Garminista ${klo} jälkeen. Garminin avain on voinut vanhentua tai GitHub on voinut pysäyttää haun. Tarkista haun sivu kohdasta Asetukset.`,1]:[`Yhdistetty. Treenit haettu Garminista ${klo}.`];
+ $('gst').textContent=m[0];$('gst').className=m[1]?'err sm':'sm mut';html($('gbt'),on?'<button data-a="gnyt">Hae nyt</button><button data-a="gar">Asetukset</button><button class="ghost" data-a="gpois">Katkaise yhteys</button>':'<button data-a="gar">Yhdistä Garmin</button>')}
+const uusiPw=()=>{const A='abcdefghjkmnpqrstuvwxyz23456789',b=crypto.getRandomValues(new Uint8Array(200)),o=[];for(const x of b)if(x<A.length*8&&o.length<24)o.push(A[x%A.length]);return o.join('').replace(/(.{6})(?=.)/g,'$1-')};
+/* Valmentaja: viestit kulkevat oman palvelun kautta, joka pitää API-avaimen poissa tästä koodista */
+document.documentElement.classList.toggle('lok',LOCAL);
+const VURL=/\.github\.io$/.test(location.hostname)?'https://askel-valmentaja.lisselam.workers.dev':'http://127.0.0.1:8795',VK=()=>LOCAL?lsGet('valmentaja'):null,LAJIT=()=>MOVES.map(m=>m[0]);
+const VIRHE={koodi:'Koodi ei täsmää. Tarkista, että Cloudflaren VALMENTAJA_KOODI on sama kuin asetuksissa.',asetukset:'Cloudflaresta puuttuu ANTHROPIC_AVAIN tai VALMENTAJA_KOODI.',avain:'API-avain ei kelpaa. Luo uusi avain Claude Consolessa ja vaihda se Cloudflareen.',saldo:'Claude Consolen saldo on loppu tai maksussa on ongelma.',ruuhka:'Palvelu on ruuhkautunut tai kuukausikatto on täynnä. Yritä hetken päästä uudelleen.',kielto:'Valmentaja ei voi vastata tähän. Kokeile kysyä toisin.',kesken:'Vastaus jäi kesken. Yritä uudelleen.',pyynto:'Palvelu ei hyväksynyt pyyntöä. Tarkista Claude Consolen saldo ja yritä uudelleen.',verkko:'Valmentajaan ei saada yhteyttä. Tarkista verkkoyhteys.'};
+let vLog=(()=>{try{const l=JSON.parse(lsGet('valmentaja-viestit'));return Array.isArray(l)?l.filter(x=>x&&typeof x.q==='string'&&typeof x.a==='string'):[]}catch{return[]}})(),vKysy='';
+const vTalleta=()=>{vLog=vLog.slice(-30);try{lsSet('valmentaja-viestit',JSON.stringify(vLog))}catch{}};
+async function vHae(koodi,o){let v;try{v=await fetch(VURL,{method:'POST',headers:{Authorization:'Bearer '+koodi,'Content-Type':'application/json'},body:JSON.stringify(o),signal:AbortSignal.timeout(130000)})}catch{return{virhe:'verkko'}}
+ const j=await v.json().catch(()=>null);return j&&typeof j==='object'?(v.ok||j.virhe?j:{virhe:'verkko'}):{virhe:'verkko'}}
+async function vLaheta(q){q=q.trim();if(!q||vKysy||!VK()||!S.seen.days||!S.seen.weeks||!S.seen.goals)return;vKysy=q;$('ve').textContent='';$('vq').value='';render();vAlas();
+ const ed=vLog[vLog.length-1],tila={ok:'käyttäjä lisäsi sen suunnitelmaan',ei:'käyttäjä ei ottanut sitä'};
+ const tiedot={...kooste(S,today(),year(),LAJIT()),...(ed?.e&&{edellinen_ehdotus:tila[ed.h]||'käyttäjä ei ole vielä vastannut'})};
+ const r=await vHae(VK(),{tiedot,viestit:[...vLog.slice(-6).flatMap(x=>[{kuka:'kayttaja',teksti:x.q},{kuka:'valmentaja',teksti:x.a.slice(0,4000)}]),{kuka:'kayttaja',teksti:q}]});vKysy='';
+ if(typeof r.vastaus!=='string'){$('ve').textContent=VIRHE[r.virhe]||'Valmentaja ei vastannut. Yritä uudelleen.';if(!$('vq').value)$('vq').value=q;render();return}
+ vLog.push({q,a:r.vastaus,...(r.ehdotus&&{e:r.ehdotus})});vTalleta();render();vAlas()}
+const vAlas=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>$('vlog').lastElementChild?.scrollIntoView({block:'start'})));
+const vEhd=x=>ehdotus(x.e,S,today(),P().floor,LAJIT(),burn);
+function vKortti(x,i){if(!x.e)return'';if(x.h)return`<p class="sm mut">${x.h==='ok'?'✓ Lisätty suunnitelmaan':'Ehdotus hylätty'}</p>`;const e=vEhd(x);if(!e)return'<p class="sm mut">Ehdotusta ei voi enää käyttää, koska päivät ovat menneet tai suunnitelma on muuttunut.</p>';
+ const pv=[...new Set([...e.poista,...e.lisaa].map(y=>y.pv))].sort();
+ return`<div class="panel prop"><h3>Ehdotus suunnitelmaan</h3><dl>${pv.map(d=>`<div><dt>${DAY[dow(d)]} ${dm(d)}</dt>${e.poista.filter(y=>y.pv===d).map(y=>`<dd><s>${esc(y.i.n)}</s> <span class="sm mut">pois</span></dd>`).join('')}${e.lisaa.filter(y=>y.pv===d).map(y=>`<dd>${esc(y.i.n)} <span class="sm mut">${det(y.i)}</span></dd>`).join('')}</div>`).join('')}</dl>${e.vajaa.length?`<p class="err">Ateriat jäävät alle ${n0(P().floor)} kcal turvarajan: ${e.vajaa.map(dm).join(' ')} Pyydä valmentajalta uusi ehdotus.</p>`:''}<div class="bar">${e.vajaa.length?'':`<button class="pri" data-a="vok" data-v="${i}">Lisää suunnitelmaan</button>`}<button data-a="vei" data-v="${i}">Hylkää</button></div></div>`}
+function rValm(){const on=!!VK();$('vei').hidden=on;$('von').hidden=!on;if(!on)return;
+ html($('vlog'),(vLog.length||vKysy?'':'<p class="mut">Kysy jotain tai aloita valmiista kysymyksestä. Valmentaja näkee kirjauksesi, tavoitteesi ja suunnitelmasi.</p>')+vLog.map((x,i)=>`<div class="me">${esc(x.q)}</div><div class="vm"><div>${esc(x.a.replace(/\*\*/g,''))}</div>${vKortti(x,i)}</div>`).join('')+(vKysy?`<div class="me">${esc(vKysy)}</div><p class="mut">Valmentaja miettii. Tähän voi mennä puoli minuuttia.</p>`:''));
+ html($('vpika'),['Katso viikkoani. Mitä kannattaa muuttaa?','Ehdota ensi viikon suunnitelma','Mitä söisin vielä tänään?'].map(q=>`<button type="button" data-a="vkysy" data-v="${q}">${q}</button>`).join(''));
+ $('vb').disabled=!!vKysy;$('vb').style.opacity=vKysy?.5:1;$('vty').hidden=!vLog.length||!!vKysy;$('vpika').hidden=!!vKysy}
 async function wipeAll(){for(const l of['days','weeks','dishes','goals'])for(;;){const q=await db.collection(base+'lists/'+l).limit(200).get();if(!q.docs.length)break;for(const x of q.docs)if(!await del('lists/'+l+'/'+x.id))throw 0}return del('profile')}
 const chains={};
 const known=path=>{const[a,b,c]=path.split('/');return a==='profile'?!!S.profile:!!S[b]?.[c]};
@@ -310,7 +451,8 @@ function queue(path,fn){const p=(chains[path]||Promise.resolve()).catch(()=>{}).
 const save=(path,patch)=>queue(path,async r=>{if(known(path))return r.update(patch);try{await r.update(patch)}catch(e){if(e?.code!=='invalid_argument')throw e;await r.set(patch)}});
 const put=(path,data)=>queue(path,r=>r.set(data)),del=path=>queue(path,r=>r.delete());
 const saveDay=(d,patch)=>save('lists/days/'+d,{date:d,...patch}),saveWeek=(w,its)=>save('lists/weeks/'+w,{date:w,items:its});
-const strip=({id,...r})=>r;
+const strip=({id,...r})=>r,tehty=(d,id)=>{const v=S.days[d]?.items?.[id];return v&&!v.o?v:null};
+const poista=(d,id)=>saveDay(d,{items:{[id]:tehty(d,id)?.g?{o:1}:null}});
 
 function toast(t,u){$('tt').textContent=t;undo=u||null;$('tu').hidden=!u;$('toast').hidden=false;clearTimeout(tid);tid=setTimeout(()=>$('toast').hidden=true,u?8000:4500)}
 const memo=new WeakMap;
@@ -358,14 +500,14 @@ function rDay(){const d=day(),t=today(),D=S.days[d],log=items(D),pl=P();
  html($('wins'),(l=>l&&`<div class="win">${l}</div>`)(sorted().filter(g=>g.hit&&!g.claimed).map(g=>`<div class="wr"><div><h3>${gname(g)} saavutettu</h3><p>${g.reward?'Palkintosi: '+esc(g.reward):'Hienoa työtä.'}</p></div><button data-a="claim" data-id="${g.id}">${g.reward?'Lunasta':'Kuittaa'}</button></div>`).join('')));
  const planned=items(S.weeks[monday(d)]).filter(i=>i.d===dow(d)),ids=new Set(planned.map(i=>i.id));
  const row=(i,done,pln)=>`<li><button class="t" data-a="${pln?'tick':'edit'}" data-id="${i.id}" data-k="t${i.id}"${pln?` aria-pressed="${done}"`:''}><span class="box ${done?'on':''}">${done?TICK:''}</span><span>${esc(i.n)}<small>${det(i)}</small></span></button>${pln&&!done?'':`<button class="ghost" data-a="edit" data-id="${i.id}" data-k="e${i.id}">Muokkaa</button>`}${pln?'':`<button class="ghost sq" data-a="rm" data-id="${i.id}" aria-label="Poista ${esc(i.n)}">×</button>`}</li>`;
- const grp=(k,h,e)=>{const a=planned.filter(i=>i.k===k),b=log.filter(i=>i.k===k&&!ids.has(i.id));return`<div><h3>${h}</h3>${a.length+b.length?`<ul class="items">${a.map(i=>row({...i,...(D?.items?.[i.id]||{})},!!D?.items?.[i.id],1)).join('')}${b.map(i=>row(i,true,0)).join('')}</ul>`:`<p class="mut" style="padding:8px 0">${e}</p>`}</div>`};
+ const grp=(k,h,e)=>{const a=planned.filter(i=>i.k===k),b=log.filter(i=>i.k===k&&!ids.has(i.id));return`<div><h3>${h}</h3>${a.length+b.length?`<ul class="items">${a.map(i=>row({...i,...(tehty(d,i.id)||{})},!!tehty(d,i.id),1)).join('')}${b.map(i=>row(i,true,0)).join('')}</ul>`:`<p class="mut" style="padding:8px 0">${e}</p>`}</div>`};
  html($('list'),grp('meal','Ateriat','Ei aterioita vielä. Lisää merkintä tai suunnittele viikko.')+grp('move','Liikunta','Ei liikuntaa tälle päivälle.'));
  const ea=log.filter(i=>i.k==='meal').reduce((a,i)=>[a[0]+(i.kcal||0),a[1]+(i.p||0)],[0,0]),mi=log.filter(i=>i.k==='move').reduce((a,i)=>a+(i.min||0),0),left=pl.kcal-ea[0];
  html($('sum'),`<div class="bar between"><span class="big" style="font-size:32px;font-weight:700">${left>=0?n0(left)+' kcal jäljellä':n0(-left)+' kcal yli'}</span><span class="mut">${mi?mi+' min liikuntaa':''}</span></div>
  <div class="stackg" style="gap:5px"><div class="bar between sm"><span>Kalorit</span><span>${n0(ea[0])} / ${n0(pl.kcal)} kcal</span></div><div class="meter"><i style="width:${Math.min(100,ea[0]/pl.kcal*100)}%"></i></div></div>
  <div class="stackg" style="gap:5px"><div class="bar between sm"><span>Proteiini</span><span>${n0(ea[1])} / ${pl.protein} g</span></div><div class="meter"><i style="width:${Math.min(100,ea[1]/pl.protein*100)}%"></i></div></div>`);
  rForm()}
-const det=i=>i.k==='meal'?[i.kcal!=null&&n0(i.kcal)+' kcal',i.p!=null&&n0(i.p)+' g proteiinia'].filter(Boolean).join(', '):[i.min+' min',i.kcal&&'noin '+n0(i.kcal)+' kcal'].filter(Boolean).join(', ');
+const det=i=>i.k==='meal'?[i.kcal!=null&&n0(i.kcal)+' kcal',i.p!=null&&n0(i.p)+' g proteiinia'].filter(Boolean).join(', '):[i.min+' min',i.kcal&&(i.g?'':'noin ')+n0(i.kcal)+' kcal',i.g&&'Garmin'].filter(Boolean).join(', ');
 const burn=(n,min)=>Math.round((MOVES.find(m=>m[0]===n)?.[1]||4)*(cur()||75)*min/60/5)*5;
 function rForm(){press('kind',U.kind);$('fmeal').hidden=U.kind!=='meal';$('fmove').hidden=U.kind!=='move';$('kind').hidden=!!U.edit;$('favl').hidden=!!U.edit;$('flc').hidden=!U.edit;$('flh').textContent=U.edit?'Muokkaa merkintää':'Lisää merkintä';$('flb').textContent=U.edit?'Tallenna muutos':'Lisää';
  const ds=Object.entries(S.dishes).sort((a,b)=>a[1].n.localeCompare(b[1].n,'fi'));
@@ -377,7 +519,7 @@ function rWeek(){const w=wk(),its=items(S.weeks[w]),pl=P(),t=today();
  $('weekname').textContent=w===monday(t)?'Tämä viikko':w===add(monday(t),7)?'Ensi viikko':`Viikko ${dm(w)} alkaen`;
  const mv=its.filter(i=>i.k==='move');$('weeksum').textContent=`Kaloritavoite ${n0(pl.kcal)} kcal päivässä.`+(mv.length?` Liikuntaa suunniteltu ${mv.length} kertaa, yhteensä ${n0(mv.reduce((a,i)=>a+(i.min||0),0))} min.`:its.length?'':' Viikko on tyhjä. Lisää ateriat ja treenit itse tai aloita ehdotuksesta, jota voit muokata.');
  html($('week'),DAY.map((n,d)=>{const date=add(w,d),x=its.filter(i=>i.d===d),kc=x.filter(i=>i.k==='meal').reduce((a,i)=>a+(i.kcal||0),0);
- return`<div class="day ${date===t?'now':''}"><div><h3>${n} ${dm(date)}</h3>${kc?`<span class="sm mut">${n0(kc)} kcal</span>`:''}</div><div class="chips">${x.map(i=>`<button class="${i.k==='move'?'mv':''} ${S.days[date]?.items?.[i.id]?'ok':''}" data-a="planedit" data-id="${i.id}" data-k="p${i.id}">${esc(i.n)}${i.k==='move'?', '+i.min+' min':''}</button>`).join('')}<button data-a="planadd" data-v="${d}" data-k="a${d}" aria-label="Lisää, ${n}">+ Lisää</button></div></div>`}).join(''))}
+ return`<div class="day ${date===t?'now':''}"><div><h3>${n} ${dm(date)}</h3>${kc?`<span class="sm mut">${n0(kc)} kcal</span>`:''}</div><div class="chips">${x.map(i=>`<button class="${i.k==='move'?'mv':''} ${tehty(date,i.id)?'ok':''}" data-a="planedit" data-id="${i.id}" data-k="p${i.id}">${esc(i.n)}${i.k==='move'?', '+i.min+' min':''}</button>`).join('')}<button data-a="planadd" data-v="${d}" data-k="a${d}" aria-label="Lisää, ${n}">+ Lisää</button></div></div>`}).join(''))}
 
 function rGoals(){const p=S.profile,list=sorted(),none=!list.length;
  const dr=$('draft');dr.hidden=!(none&&S.seen.goals);
@@ -406,7 +548,7 @@ function rTrack(){const p=S.profile,pl=P(),r=review(p,S.days,today(),pl),t=today
  const kd=[...Array(14)].map((_,i)=>{const d=add(t,-i);return[d,items(S.days[d]).filter(i=>i.k==='meal').reduce((a,i)=>a+(i.kcal||0),0)]}),mx=Math.max(pl.kcal*1.25,...kd.map(k=>k[1]));
  $('kcap').textContent=`Pystyviiva on nykyinen tavoite, ${n0(pl.kcal)} kcal.`;
  html($('kbars'),kd.map(([d,k])=>`<div class="hb"><span>${DOW[dow(d)]} ${dm(d)}</span><span class="track">${k?`<i style="width:${k/mx*100}%"></i>`:''}<u style="left:${pl.kcal/mx*100}%"></u></span><span>${k?n0(k)+' kcal':'<span class="mut">ei tietoa</span>'}</span></div>`).join(''));
- const ab=[...Array(6)].map((_,i)=>{const w=add(monday(t),-7*i),x=items(S.weeks[w]).filter(j=>add(w,j.d)<=t);return[w,x.length,x.filter(j=>S.days[add(w,j.d)]?.items?.[j.id]).length]}).filter(a=>a[1]);
+ const ab=[...Array(6)].map((_,i)=>{const w=add(monday(t),-7*i),x=items(S.weeks[w]).filter(j=>add(w,j.d)<=t);return[w,x.length,x.filter(j=>tehty(add(w,j.d),j.id)).length]}).filter(a=>a[1]);
  html($('abars'),ab.length?ab.map(([w,n,k])=>`<div class="hb"><span>vk ${dm(w)}</span><span class="track" style="background:var(--soft)"><i style="width:${k/n*100}%"></i></span><span>${Math.round(k/n*100)} % (${k}/${n})</span></div>`).join(''):'<p class="mut">Näet toteutuman, kun olet suunnitellut ensimmäisen viikon.</p>');
  chart()}
 let hover=null;
@@ -424,8 +566,8 @@ function chart(){const el=$('wchart'),W=el.clientWidth,H=290;if(!W||!S.profile)r
  el.onpointermove=e=>{const m=e.clientX-el.getBoundingClientRect().left,n=tr.reduce((q,x)=>Math.abs(X(x.date)-m)<Math.abs(X(q.date)-m)?x:q);if(n.date!==hover){hover=n.date;chart()}};el.onpointerleave=()=>{if(hover){hover=null;chart()}}}
 
 const readP=()=>({sex:$('ps').value,birth:num($('pb').value),height:num($('ph').value),start:num($('pw').value),goal:num($('pg').value),pace:+$('pp').value,act:+$('pa').value});
-function rProfile(){const s=S.profile;$('fph').textContent=s?'Tavoite':'Aseta tavoite';$('fpb').textContent=s?'Tallenna muutokset':'Tallenna ja valitse palkinnot';$('own').hidden=!s;$('first').hidden=!!s;$('bb').textContent=LOCAL?'Tallenna varmuuskopio':'Kopioi varmuuskopio';
- $('where').textContent=LOCAL?'Merkinnät tallentuvat vain tähän laitteeseen. Ne katoavat, jos poistat sovelluksen tai tyhjennät selaimen tiedot, joten tallenna varmuuskopio säännöllisesti.'+(lsGet('backup')?` Viimeisin varmuuskopio: ${dmy(lsGet('backup'))}.`:' Varmuuskopiota ei ole vielä tallennettu.'):'Merkinnät tallentuvat omaan tiliisi. Muut, joille jaat sivun, eivät näe niitä.';
+function rProfile(){const s=S.profile;$('fph').textContent=s?'Tavoite':'Aseta tavoite';$('fpb').textContent=s?'Tallenna muutokset':'Tallenna ja valitse palkinnot';rTili();rGarmin();$('own').hidden=!s;$('first').hidden=!!s;$('bb').textContent=LOCAL?'Tallenna varmuuskopio':'Kopioi varmuuskopio';
+ $('where').textContent=tili!==null?'Merkinnät ovat tililläsi. Voit silti tallentaa varmuuskopion omaan talteen.'+(lsGet('backup')?` Viimeisin varmuuskopio: ${dmy(lsGet('backup'))}.`:''):LOCAL?'Merkinnät tallentuvat vain tähän laitteeseen. Ne katoavat, jos poistat sovelluksen tai tyhjennät selaimen tiedot, joten tallenna varmuuskopio säännöllisesti.'+(lsGet('backup')?` Viimeisin varmuuskopio: ${dmy(lsGet('backup'))}.`:' Varmuuskopiota ei ole vielä tallennettu.'):'Merkinnät tallentuvat omaan tiliisi. Muut, joille jaat sivun, eivät näe niitä.';
  if(s&&!U.dirty){const v={ps:s.sex,pb:s.birth,ph:kg(s.height),pw:kg(s.start),pg:kg(s.goal),pp:s.pace,pa:s.act};for(const i in v)if(document.activeElement!==$(i))$(i).value=v[i]}
  const p=readP(),e=check(p,year());
  if(e){html($('calc'),'<h3>Päivän kaloritavoite</h3><p>Lasketaan, kun kaikki kentät on täytetty.</p>');return}
@@ -437,13 +579,13 @@ function rProfile(){const s=S.profile;$('fph').textContent=s?'Tavoite':'Aseta ta
 function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
  if(!S.seen.profile){return}
  const p=S.profile,tab=p?U.tab:'tavoite';$('load').hidden=true;$('nav').hidden=!p;
- ['tanaan','viikko','seuranta','palkinnot','tavoite'].forEach(t=>$('v-'+t).hidden=t!==tab);
+ ['tanaan','viikko','seuranta','palkinnot','tavoite','valmentaja'].forEach(t=>$('v-'+t).hidden=t!==tab);
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('hero').hidden=!!p&&tab!=='tanaan'&&tab!=='palkinnot';
  if(p)rHero();
- if(tab==='tavoite')rProfile();else({tanaan:rDay,viikko:rWeek,seuranta:rTrack,palkinnot:rGoals})[tab]();
+ if(tab==='tavoite')rProfile();else({tanaan:rDay,viikko:rWeek,seuranta:rTrack,palkinnot:rGoals,valmentaja:rValm})[tab]();
  if(!$('hero').hidden)scene()})}
-function route(){const h=location.hash.slice(1);if($('v-'+h)){if(U.tab!==h){U.tab=h;scrollTo(0,0)}}render()}
+function route(){const h=location.hash.slice(1);if($('v-'+h)&&(LOCAL||h!=='valmentaja')){if(U.tab!==h){U.tab=h;scrollTo(0,0)}}render()}
 
 /* Toiminnot */
 function kind(k){U.kind=k;$('fle').textContent=''}
@@ -465,9 +607,9 @@ const A={
  prev(){U.date=add(day(),-1);U.edit=null},next(){const n=add(day(),1);U.date=n>=today()?null:n;U.edit=null},
  wprev(){U.week=add(wk(),-7)},wnext(){U.week=add(wk(),7)},
  kind(b){kind(b.dataset.v)},range(b){U.range=+b.dataset.v;hover=null},
- tick(b){const d=day(),id=b.dataset.id,on=S.days[d]?.items?.[id];if(on){saveDay(d,{items:{[id]:null}});return}const i=items(S.weeks[monday(d)]).find(x=>x.id===id);if(i){const{d:_,...r}=strip(i);saveDay(d,{items:{[id]:r}})}},
- rm(b){const d=day(),id=b.dataset.id,o=S.days[d]?.items?.[id];if(!o)return;saveDay(d,{items:{[id]:null}});toast('Merkintä poistettu',()=>saveDay(d,{items:{[id]:{...o}}}))},
- edit(b){const o=S.days[day()]?.items?.[b.dataset.id];if(!o)return;U.edit={d:day(),id:b.dataset.id};U.kind=o.k;$('fle').textContent='';if(o.k==='meal')fill(o);else{$('vt').value=o.n;$('vm').value=o.min}rForm();$('fl').scrollIntoView({block:'center'});$(o.k==='meal'?'mk':'vm').focus()},
+ tick(b){const d=day(),id=b.dataset.id,on=tehty(d,id);if(on){poista(d,id);return}const i=items(S.weeks[monday(d)]).find(x=>x.id===id);if(i){const{d:_,...r}=strip(i);saveDay(d,{items:{[id]:{...r,g:null,o:null}}})}},
+ rm(b){const d=day(),id=b.dataset.id,o=tehty(d,id);if(!o)return;poista(d,id);toast('Merkintä poistettu',()=>saveDay(d,{items:{[id]:{...o,o:null}}}))},
+ edit(b){const o=tehty(day(),b.dataset.id);if(!o)return;U.edit={d:day(),id:b.dataset.id};U.kind=o.k;$('fle').textContent='';if(o.k==='meal')fill(o);else{$('vt').value=o.n;$('vm').value=o.min}rForm();$('fl').scrollIntoView({block:'center'});$(o.k==='meal'?'mk':'vm').focus()},
  noedit(){U.edit=null;$('fl').reset()},
  async quick(b){const id=b.dataset.id,x=S.dishes[id];if(!x)return;if(U.trim){await del('lists/dishes/'+id);toast('Pikavalinta poistettu',()=>put('lists/dishes/'+id,{...x}));return}
   const d=day(),i=uid();if(await saveDay(d,{items:{[i]:{k:'meal',n:x.n,kcal:x.kcal,p:x.p}}}))toast('Lisätty: '+x.n,()=>saveDay(d,{items:{[i]:null}}))},
@@ -491,10 +633,29 @@ const A={
  async backup(){const t=dump();if(!LOCAL){try{await navigator.clipboard.writeText(t);toast('Varmuuskopio kopioitu. Liitä se toisen laitteen Palauta varmuuskopio -kohtaan.')}catch{toast('Selain esti kopioinnin.')}return}
   const f=new File([t],`askel-kerrallaan-${today()}.json`,{type:'application/json'});
   try{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}lsSet('backup',today());toast('Varmuuskopio tallennettu')}catch(e){if(e?.name!=='AbortError')toast('Varmuuskopiota ei voitu tallentaa.')}},
+ gar(){$('ge').textContent='';$('gcb').textContent='Kopioi salasana';let pw=lsGet('garmin')||lsGet('garmin-uusi');if(!pw){pw=uusiPw();try{lsSet('garmin-uusi',pw)}catch{}}$('gpw').value=pw;$('gl1').href=`https://github.com/${REPO||'lisselam/askel-kerrallaan'}/settings/secrets/actions/new`;$('gl2').href=`https://github.com/${REPO||'lisselam/askel-kerrallaan'}/actions/workflows/garmin.yml`;$('dgar').showModal()},
+ async gcopy(){try{await navigator.clipboard.writeText($('gpw').value.trim());$('gcb').textContent='Kopioitu'}catch{$('gpw').select()}},
+ gnyt(){return tuo(true)},
+ async gpois(){if(!await ask('Katkaistaanko Garmin-yhteys?','Tuodut treenit säilyvät. Haku GitHubissa jatkuu, kunnes poistat salaisuudet sieltä.','Katkaise'))return;for(const k of['garmin','garmin-tila'])localStorage.removeItem(LK+k)},
+ vkysy(b){location.hash='valmentaja';if(VK())vLaheta(b.dataset.v)},
+ vaset(){$('vae').textContent='';$('vkob').textContent='Kopioi koodi';let k=VK()||lsGet('valmentaja-uusi');if(!k){k=uusiPw();try{lsSet('valmentaja-uusi',k)}catch{}}$('vko').value=k;$('dvalh').textContent=VK()?'Valmentajan asetukset':'Ota valmentaja käyttöön';$('vpo').hidden=!VK();$('dval').showModal()},
+ async vkop(){try{await navigator.clipboard.writeText($('vko').value.trim());$('vkob').textContent='Kopioitu'}catch{$('vko').select()}},
+ async vpois(){$('dval').close();if(!await ask('Poistetaanko valmentaja käytöstä?','Keskustelu poistetaan tältä laitteelta. Suunnitelma ja kirjaukset säilyvät. Poista lisäksi API-avain Claude Consolesta, jos et tarvitse sitä enää.','Poista käytöstä'))return;for(const k of['valmentaja','valmentaja-uusi','valmentaja-viestit'])localStorage.removeItem(LK+k);vLog=[]},
+ async vtyhj(){if(!await ask('Tyhjennetäänkö keskustelu?','Viestit poistetaan tältä laitteelta. Suunnitelma ja kirjaukset säilyvät.','Tyhjennä'))return;vLog=[];vTalleta()},
+ vei(b){const x=vLog[+b.dataset.v];if(x){x.h='ei';vTalleta()}},
+ async vok(b){const x=vLog[+b.dataset.v],e=x&&!x.h&&vEhd(x);if(!e||e.vajaa.length)return;x.h='ok';const uusi={},takaisin={};
+  for(const y of e.poista){(uusi[y.w]||={})[y.i.id]=null;(takaisin[y.w]||={})[y.i.id]=strip(y.i)}for(const y of e.lisaa){const id=uid();(uusi[y.w]||={})[id]=y.i;(takaisin[y.w]||={})[id]=null}
+  const vie=async o=>{let ok=true;for(const w in o)ok=await saveWeek(w,o[w])&&ok;return ok};
+  if(!await vie(uusi)){await vie(takaisin);delete x.h;return}vTalleta();toast('Suunnitelma päivitetty',async()=>{if(await vie(takaisin)){delete x.h;vTalleta();render()}})},
  restore(){$('fb').reset();$('fbe').textContent='';$('dback').showModal()},
- async wipe(){if(!await ask('Poistetaanko kaikki tietosi?','Tavoite, punnitukset, ateriat, liikunta, suunnitelmat ja palkinnot poistetaan pysyvästi. Tätä ei voi kumota.','Poista kaikki'))return;
-  toast('Poistetaan…');let ok=true;try{ok=await wipeAll()}catch{ok=false}
-  if(ok){U.dirty=false;U.draftKey='';$('fp').reset();toast('Kaikki tietosi on poistettu')}else toast('Kaikkea ei voitu poistaa. Yritä uudelleen.')},
+ async tilia(){$('tie').textContent='';$('tib').disabled=true;$('tib').textContent='Avataan…';$('dtili').showModal();try{await lataaFb();$('tib').disabled=false}catch{$('tie').textContent='Kirjautumista ei saatu auki. Tarkista verkkoyhteys ja yritä uudelleen.'}$('tib').textContent='Jatka Googleen'},
+ async tulos(){const{A,F,d,auth}=fire;if(!await ask('Kirjaudutaanko ulos?','Tiedot säilyvät tililläsi ja poistuvat tästä laitteesta. Garminin salasana ja valmentajan koodi jäävät tähän laitteeseen.','Kirjaudu ulos'))return;
+  try{await enint(F.waitForPendingWrites(d),6000)}catch{toast('Osa merkinnöistä ei ole vielä tilillä. Yhdistä verkkoon ja yritä uudelleen.');return}
+  lsPois('tili','tili-ladattu','garmin-tila','backup','valmentaja-viestit');await F.terminate(d);await A.signOut(auth).catch(()=>{});
+  for(let i=0;i<3;i++){try{await F.clearIndexedDbPersistence(d);break}catch{await odota(1000)}}location.reload()},
+ async wipe(){if(!await ask('Poistetaanko kaikki tietosi?','Tavoite, punnitukset, ateriat, liikunta, suunnitelmat ja palkinnot poistetaan pysyvästi'+(tili!==null?' tililtäsi ja kaikista laitteistasi':'')+'. Tätä ei voi kumota.','Poista kaikki'))return;
+  toast('Poistetaan…');let ok=true;try{ok=await wipeAll();if(ok&&tili!==null)await enint(fire.F.waitForPendingWrites(fire.d),15000)}catch{ok=false}
+  if(ok){if(LOCAL)for(const k of['garmin','garmin-uusi','garmin-tila','backup','valmentaja','valmentaja-uusi','valmentaja-viestit'])localStorage.removeItem(LK+k);if(LOCAL)vLog=[];U.dirty=false;U.draftKey='';$('fp').reset();toast('Kaikki tietosi on poistettu')}else toast('Kaikkea ei voitu poistaa. Yritä uudelleen.')},
  undo(){const u=undo;$('toast').hidden=true;undo=null;u?.()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;Promise.resolve(A[b.dataset.a]?.(b)).finally(render);render()});
@@ -504,12 +665,25 @@ const on=(id,f)=>$(id).addEventListener('submit',e=>{e.preventDefault();f()});
 on('fw',async()=>{const v=num($('w').value),d=day(),old=S.days[d]?.weight||null;if(!$('w').value.trim()&&old){if(await saveDay(d,{weight:null}))toast('Punnitus poistettu',()=>saveDay(d,{weight:old}));return}
  if(!v||v<35||v>350)return toast('Anna paino kiloina, esimerkiksi 82,4.');$('w').blur();if(await saveDay(d,{weight:v}))toast('Paino tallennettu',()=>saveDay(d,{weight:old}))});
 on('fl',async()=>{const o=U.kind==='meal'?meal('mn','mk','mp'):move('vt','vm');if(typeof o==='string'){$('fle').textContent=o;return}$('fle').textContent='';
- const e=U.edit,d=e?.d||day(),id=e?.id||uid(),fav=!e&&U.kind==='meal'&&$('fav').checked;if(!await saveDay(d,{items:{[id]:o}}))return;
+ const e=U.edit,d=e?.d||day(),id=e?.id||uid(),vanha=e&&tehty(d,id);if(vanha?.g&&o.k==='move'&&o.n===vanha.n)o.kcal=Math.round((vanha.kcal||0)*o.min/(vanha.min||o.min));const fav=!e&&U.kind==='meal'&&$('fav').checked;if(!await saveDay(d,{items:{[id]:o}}))return;
  if(fav)put('lists/dishes/'+uid(),{n:o.n,kcal:o.kcal,p:o.p});U.edit=null;$('fl').reset();render();toast(e?'Muutos tallennettu':'Lisätty: '+o.n,e?null:()=>saveDay(d,{items:{[id]:null}}))});
 on('fd',async()=>{const o=U.plan.k==='meal'?meal('dn','dk','dp'):move('dt','dm'),ds=DOW.map((_,i)=>i).filter(i=>$('dw'+i).checked);if(typeof o==='string'||!ds.length){$('fde').textContent=typeof o==='string'?o:'Valitse vähintään yksi päivä.';return}
  const its={};ds.forEach(d=>its[U.plan.id||uid()]={...o,d});$('dplan').close();if(await saveWeek(wk(),its))toast('Suunnitelma tallennettu')});
 on('fg',async()=>{const t=$('gt').value,v=num($('gv').value),p=S.profile;const e=!v?'Anna tavoite numerona.':t!=='w'&&(v%1||v>5000)?'Anna kokonaisluku.':t==='w'&&v>=p.start?`Tavoitteen pitää olla alle lähtöpainon ${kg(p.start)} kg.`:t==='w'&&v<p.goal?`Tavoite on alle tavoitepainosi ${kg(p.goal)} kg.`:'';if(e){$('fge').textContent=e;return}
  const id=U.goal||uid(),old=S.goals[id],same=old&&old.type===t&&old.value===v;$('dgoal').close();if(await put('lists/goals/'+id,{type:t,value:v,reward:$('gr').value.trim(),claimed:same?old.claimed||null:null}))toast('Välitavoite tallennettu')});
+/* Kirjautumisikkuna pitää avata suoraan painalluksesta, muuten Safari estää sen. */
+on('ftili',()=>{if(!fire)return;const{A,auth}=fire,g=new A.GoogleAuthProvider;g.setCustomParameters({prompt:'select_account'});$('tie').textContent='';$('tib').disabled=true;
+ const p=!GH&&window.TESTI?A.signInWithCredential(auth,A.GoogleAuthProvider.credential(JSON.stringify({sub:window.TESTI,email:window.TESTI+'@esimerkki.test',email_verified:true}))):A.signInWithPopup(auth,g);
+ p.then(async r=>{$('tib').textContent='Siirretään tietoja…';$('tip').hidden=true;if(await kytke(r.user))return;await A.signOut(auth);$('dtili').close()}).catch(async e=>{const c=e?.code||'';if(!c.startsWith('auth/')&&!lsGet('tili'))await A.signOut(auth).catch(()=>{});
+  $('tie').textContent=/popup-closed|cancelled-popup|user-cancelled/.test(c)?'Kirjautuminen jäi kesken.':/popup-blocked/.test(c)?'Selain esti kirjautumisikkunan. Salli ponnahdusikkunat ja yritä uudelleen.':/permission-denied/.test(c)?'Sovellus on jo toisen tilin käytössä. Kirjaudu sillä tilillä, jolla otit sovelluksen käyttöön.':'Kirjautuminen tai tietojen siirto ei onnistunut. Tämän laitteen tiedot ovat tallessa. Tarkista verkkoyhteys ja yritä uudelleen.'})
+ .finally(()=>{$('tib').disabled=false;$('tip').hidden=false;$('tib').textContent='Jatka Googleen'})});
+$('dtili').addEventListener('cancel',e=>{if($('tip').hidden)e.preventDefault()});
+on('fgar',async()=>{const v=$('gpw').value.trim();if(v.length<16){$('ge').textContent='Salasanassa pitää olla vähintään 16 merkkiä.';return}lsSet('garmin',v);lsSet('garmin-tila','{}');localStorage.removeItem(LK+'garmin-uusi');$('dgar').close();gAika=0;await tuo(true);render()});
+on('fva',async()=>{const v=$('vko').value.trim();if(v.length<16){$('vae').textContent='Koodissa pitää olla vähintään 16 merkkiä.';return}$('vae').textContent='';$('vab').disabled=true;$('vab').textContent='Kokeillaan yhteyttä…';const r=await vHae(v,{kokeilu:true});$('vab').disabled=false;$('vab').textContent='Yhdistä';
+ if(!r.ok){$('vae').textContent=r.virhe==='verkko'?'Palveluun ei saada yhteyttä. Tarkista verkkoyhteys ja että palvelu on viety Cloudflareen.':VIRHE[r.virhe]||'Yhteys ei onnistunut. Yritä uudelleen.';return}
+ lsSet('valmentaja',v);localStorage.removeItem(LK+'valmentaja-uusi');$('dval').close();toast('Valmentaja on käytössä');render()});
+on('fv',()=>vLaheta($('vq').value));
+$('vq').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();$('fv').requestSubmit()}});
 on('fb',async()=>{const fl=$('bf').files[0],t=fl?await fl.text():$('bt').value.trim();if(!t){$('fbe').textContent='Valitse tiedosto tai liitä varmuuskopio.';return}
  const o=parse(t);if(!o){$('fbe').textContent='Tämä ei ole tämän sovelluksen varmuuskopio tai se on vioittunut. Nykyisiin tietoihin ei koskettu.';return}
  $('dback').close();toast('Palautetaan…');let ok=true;try{if(S.profile)await wipeAll();const{profile,...rest}=o;for(const k in rest)ok=await put(k,rest[k])&&ok;ok=await put('profile',profile)&&ok}catch{ok=false}
@@ -521,7 +695,7 @@ on('fp',async()=>{const p=readP(),e=check(p,year());if(e){$('fpe').textContent=e
 $('vt').innerHTML=$('dt').innerHTML=MOVES.map(m=>`<option>${m[0]}</option>`).join('');
 $('ideas').innerHTML=IDEAS.map(i=>`<button type="button" data-a="idea">${i}</button>`).join('');
 const ro=new ResizeObserver(()=>{scene();chart()});ro.observe($('scene'));ro.observe($('wchart'));
-addEventListener('hashchange',route);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+addEventListener('hashchange',route);document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();tuo()}});
 
 /* Keskeneräiset kentät säilyvät, kun sivusta tulee uusi versio */
 const FIELDS=()=>document.querySelectorAll('main input,main select');
@@ -529,13 +703,16 @@ const boot=async st=>{
  scene();if(st?.tab)U.tab=st.tab;if(st?.kind)U.kind=st.kind;route();
  const late=setTimeout(()=>{$('load').textContent='Tietoihin ei saada vielä yhteyttä. Sivu yrittää koko ajan uudelleen.'},10000);
  const fail=()=>{clearTimeout(late);$('load').hidden=false;$('load').textContent='Tietoja ei voi avata tai tallentaa tässä näkymässä. Avaa sivu kirjautuneena Claudeen.';if(LOCAL)$('load').textContent='Selain ei salli tallennusta. Avaa sivu tavallisessa ikkunassa, ei yksityisessä selaustilassa.'};
- let user,id;try{if(LOCAL){db=localDb();id='me';navigator.storage?.persist?.()}else{[db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);id=await user?.id?.()}}catch{}
+ let user,id;const oma=TILI&&lsGet('tili');
+ if(oma){addEventListener('storage',e=>{if(e.key===LK+'tili')location.reload()});let u=null;try{await lataaFb();await fire.auth.authStateReady();u=fire.auth.currentUser}catch{clearTimeout(late);$('load').textContent='Tietoja ei saatu auki ilman verkkoa. Sivu avautuu, kun yhteys palaa.';addEventListener('online',()=>location.reload(),{once:true});return}
+  if(u?.uid!==oma){clearTimeout(late);$('load').textContent='Kirjautuminen on vanhentunut. Kirjaudu uudelleen, niin tietosi tulevat näkyviin.';$('uud').hidden=false;return}tili=u.email||''}
+ try{if(oma){db=fireDb();id=oma}else if(LOCAL){db=localDb();id='me';navigator.storage?.persist?.()}else{[db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);id=await user?.id?.()}}catch{}
  if(!db||!id)return fail();
  base='data/users/'+id+'/';
- db.doc(base+'profile').onSnapshot(s=>{if(!s.exists&&s.metadata.fromCache)return;clearTimeout(late);const f=!S.seen.profile;S.profile=s.exists?s.data():null;S.seen.profile=true;render();
+ db.doc(base+'profile').onSnapshot(s=>{if(!s.exists&&s.metadata.fromCache)return;clearTimeout(late);const f=!S.seen.profile;if(LOCAL&&!gAika)queueMicrotask(()=>tuo());S.profile=s.exists?s.data():null;S.seen.profile=true;render();
   if(f&&st?.vals)requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const[i,v]of st.vals){const e=$(i);if(!e)continue;if(e.type==='checkbox')e.checked=v;else e.value=v;if(e.closest('#fp'))U.dirty=true}render()}))},fail);
  for(const[l,o]of[['days','date'],['weeks','date'],['dishes'],['goals']]){let q=db.collection(base+'lists/'+l);if(o)q=q.orderBy(o,'desc');
-  q.limit(o==='date'&&l==='days'?1000:200).onSnapshot(s=>{S[l]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache)S.seen[l]=true;render()},()=>toast('Yhteys tietoihin katkesi. Avaa sivu uudelleen.'))}};
+  q.limit(o==='date'&&l==='days'?1000:200).onSnapshot(s=>{S[l]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache)S.seen[l]=true;render();if(LOCAL&&!gAika)tuo()},()=>toast('Yhteys tietoihin katkesi. Avaa sivu uudelleen.'))}};
 const touched=new Set;document.addEventListener('input',e=>{if(e.target.id)touched.add(e.target.id)},true);document.addEventListener('submit',e=>e.target.querySelectorAll('input,select').forEach(i=>touched.delete(i.id)));
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({tab:U.tab,kind:U.kind,vals:[...FIELDS()].filter(e=>touched.has(e.id)).map(e=>[e.id,e.type==='checkbox'?e.checked:e.value])}));
 hot?.ready?hot.ready(boot):boot(hot?.data??{});
